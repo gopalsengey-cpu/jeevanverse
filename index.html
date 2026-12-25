@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JeevanVerse</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:Arial,sans-serif;
+  background:#101827; color:white; text-align:center; }
+main { max-width:850px; margin:auto; padding:20px; }
+h1 { color:#a8e6ff; margin-bottom:4px; }
+p { color:#d1d9e6; }
+#room { position:relative; height:360px; overflow:hidden;
+  border:5px solid #34465d; border-radius:18px;
+  background:linear-gradient(#e8d4bc 0 55%,#b58159 55%); }
+.window { position:absolute; top:8%; left:40%; width:24%;
+  height:27%; background:linear-gradient(#8bd8ff,#d9f4ff);
+  border:6px solid white; border-radius:8px; }
+.sofa { position:absolute; top:39%; left:7%; width:29%;
+  height:21%; background:#547ca5; border:5px solid #355777;
+  border-radius:18px; box-shadow:0 8px 0 #294863; }
+.plant { position:absolute; top:38%; right:8%; font-size:44px; }
+.rug { position:absolute; left:30%; top:69%; width:40%;
+  height:24%; border-radius:50%; background:#e8b3a1; }
+#avatar { position:absolute; left:50%; top:70%;
+  transform:translate(-50%,-50%); pointer-events:none;
+  transition:left .25s,top .25s; font-size:42px; }
+#tag { display:block; font-size:12px; background:#182235;
+  color:white; padding:3px 8px; border-radius:10px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px;
+  justify-content:center; margin:18px 0; }
+input,select,button { font-size:16px; padding:10px;
+  border:0; border-radius:8px; }
+button { background:#a8e6ff; color:#102234; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>JeevanVerse</h1>
+<p>Live life your way.</p>
+<div class="controls">
+<input id="name" placeholder="Your virtual name" maxlength="20">
+<select id="style">
+<option value="🧑">Avatar 1</option>
+<option value="👩">Avatar 2</option>
+<option value="🧔">Avatar 3</option>
+</select>
+<select id="theme">
+<option value="warm">Warm home</option>
+<option value="blue">Ocean home</option>
+<option value="green">Nature home</option>
+</select>
+</div>
+<div id="room">
+<div class="window"></div>
+<div class="sofa"></div>
+<div class="plant">🪴</div>
+<div class="rug"></div>
+<div id="avatar"><span id="face">🧑</span>
+<span id="tag">Guest</span></div>
+</div>
+<p>Click or tap inside the room to move.</p>
+<button id="save">Save my room</button>
+<p id="status" aria-live="polite"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const room = $("room"), avatar = $("avatar");
+function update() {
+  $("face").textContent = $("style").value;
+  $("tag").textContent = $("name").value.trim() || "Guest";
+  const colors = {
+    warm:["#e8d4bc","#b58159"],
+    blue:["#c5e7fa","#7697b8"],
+    green:["#d8ebcc","#91ad7d"]
+  };
+  const [wall,floor] = colors[$("theme").value];
+  room.style.background =
+    `linear-gradient(${wall} 0 55%,${floor} 55%)`;
+}
+["name","style","theme"].forEach(id =>
+  $(id).addEventListener("input",update));
+room.addEventListener("click",e => {
+  const r = room.getBoundingClientRect();
+  const x = Math.max(8,Math.min(92,100*(e.clientX-r.left)/r.width));
+  const y = Math.max(60,Math.min(88,100*(e.clientY-r.top)/r.height));
+  avatar.style.left = x+"%";
+  avatar.style.top = y+"%";
+});
+$("save").onclick = () => {
+  try {
+    localStorage.setItem("jeevanverse",JSON.stringify({
+      name:$("name").value,style:$("style").value,
+      theme:$("theme").value,left:avatar.style.left,
+      top:avatar.style.top
+    }));
+    $("status").textContent = "Room saved on this device!";
+  } catch(e) {
+    $("status").textContent = "Browser storage is unavailable.";
+  }
+};
+try {
+  const saved = JSON.parse(localStorage.getItem("jeevanverse"));
+  if(saved) {
+    $("name").value=saved.name;
+    $("style").value=saved.style;
+    $("theme").value=saved.theme;
+    avatar.style.left=saved.left;
+    avatar.style.top=saved.top;
+  }
+} catch(e) {}
+update();
+</script>
+</body>
+</html>
