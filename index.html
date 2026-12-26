@@ -179,5 +179,106 @@ async function init() {
 }
 init();
 </script>
+ 
+<section class="panel" id="sharedRooms">
+  <h2>Friends &amp; shared rooms</h2>
+  <div class="controls">
+    <input id="sharedName" maxlength="60"
+      placeholder="Room name">
+    <button id="createShared">Create room</button>
+  </div>
+  <div class="controls">
+    <input id="inviteInput" placeholder="Paste invite link">
+    <button id="joinShared">Join room</button>
+  </div>
+  <button id="refreshShared">My shared rooms</button>
+  <div id="sharedList"></div>
+  <p id="sharedStatus" role="status"></p>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const message = s => el("sharedStatus").textContent = s;
+  const pending = new URL(location.href).searchParams.get("invite");
+  if (pending) el("inviteInput").value = pending;
+
+  async function signedIn() {
+    const {data, error} = await db.auth.getUser();
+    if (error || !data.user) {
+      message("Sign in above first.");
+      return false;
+    }
+    return true;
+  }
+
+  function inviteCode(value) {
+    const s = value.trim();
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (uuid.test(s)) return s;
+    try {
+      const code = new URL(s).searchParams.get("invite");
+      return code && uuid.test(code) ? code : null;
+    } catch { return null; }
+  }
+
+  async function listRooms() {
+    if (!await signedIn()) return;
+    const {data, error} = await db.from("shared_rooms")
+      .select("id,name,invite_code");
+    if (error) return message(error.message);
+    const list = el("sharedList");
+    list.replaceChildren();
+    if (!data.length) return message("No shared rooms yet.");
+    for (const room of data) {
+      const item = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = room.name + " ";
+      const copy = document.createElement("button");
+      copy.textContent = "Copy invite";
+      copy.onclick = async () => {
+        const url = new URL(location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("invite", room.invite_code);
+        try {
+          await navigator.clipboard.writeText(url.href);
+          message("Invite copied. Send it to a trusted friend.");
+        } catch {
+          window.prompt("Copy this invitation link:", url.href);
+        }
+      };
+      item.append(label, copy);
+      list.append(item);
+    }
+    message("Your shared rooms are listed above.");
+  }
+
+  el("createShared").onclick = async () => {
+    if (!await signedIn()) return;
+    const name = el("sharedName").value.trim();
+    if (!name) return message("Enter a room name.");
+    const {error} = await db.rpc("create_shared_room", {
+      room_name: name
+    });
+    if (error) return message(error.message);
+    el("sharedName").value = "";
+    await listRooms();
+  };
+
+  el("joinShared").onclick = async () => {
+    if (!await signedIn()) return;
+    const code = inviteCode(el("inviteInput").value);
+    if (!code) return message("Enter a valid invitation.");
+    const {error} = await db.rpc("join_shared_room", {code});
+    if (error) return message(error.message);
+    el("inviteInput").value = "";
+    const url = new URL(location.href);
+    url.searchParams.delete("invite");
+    history.replaceState(null, "", url);
+    await listRooms();
+  };
+  el("refreshShared").onclick = listRooms;
+})();
+</script>
 </body>
 </html>
