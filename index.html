@@ -280,5 +280,151 @@ init();
   el("refreshShared").onclick = listRooms;
 })();
 </script>
+ <!-- JeevanVerse Step 13B: Multiplayer -->
+<section id="jvMulti" style="padding:16px;margin:16px auto;max-width:850px;background:#172033;color:white;border-radius:16px;">
+  <h2>Multiplayer World</h2>
+  <button id="jvLoad">Load My Shared Rooms</button>
+  <select id="jvRoomSelect" style="padding:8px;max-width:100%;"></select>
+  <button id="jvEnter">Enter Room</button>
+  <button id="jvLeave" disabled>Leave Room</button>
+  <p id="jvStatus">Load your shared rooms to begin.</p>
+  <div id="jvStage" tabindex="0" style="
+    display:none;position:relative;height:320px;overflow:hidden;
+    border-radius:12px;touch-action:none;
+    background:linear-gradient(#e4d9c6 0%,#e4d9c6 55%,#b98e69 55%,#99704e 100%);">
+    <div style="position:absolute;top:12px;left:12px;background:#ffffffaa;color:#222;padding:5px 10px;border-radius:8px;font-size:12px;">
+      Click or tap the floor to move
+    </div>
+    <div id="jvActors"></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  let room = null, uid = null, timer = null;
+  let x = 50, y = 78, busy = false;
+  let generation = 0;
+  const status = msg => el("jvStatus").textContent = msg;
+
+  async function currentUser() {
+    const { data, error } = await db.auth.getUser();
+    if (error || !data.user) throw new Error("Please sign in first.");
+    return data.user;
+  }
+
+  function render(rows) {
+    const area = el("jvActors");
+    area.replaceChildren();
+    rows.forEach(r => {
+      const actor = document.createElement("div");
+      actor.style.cssText =
+        "position:absolute;transform:translate(-50%,-100%);" +
+        "text-align:center;pointer-events:none;transition:left .5s,top .5s;";
+      actor.style.left = Math.max(5,Math.min(95,Number(r.x))) + "%";
+      actor.style.top = Math.max(25,Math.min(95,Number(r.y))) + "%";
+      actor.style.zIndex = String(Math.round(Number(r.y)));
+
+      const label = document.createElement("div");
+      label.textContent = r.user_id === uid ? "You" : r.display_name || "Guest";
+      label.style.cssText = "font-size:11px;background:white;color:#222;border-radius:12px;padding:3px 8px;";
+
+      const body = document.createElement("div");
+      body.textContent = r.user_id === uid ? "🧑" : "👤";
+      body.style.cssText = "font-size:42px;line-height:1.2;";
+      actor.append(label,body);
+      area.append(actor);
+    });
+  }
+
+  async function sync() {
+    if (!room || busy) return;
+    const g = generation, rid = room;
+    busy = true;
+    try {
+      const u = await currentUser();
+      if (g !== generation || u.id !== uid) return;
+      const {error: writeError} = await db.from("avatar_positions")
+        .upsert({
+          room_id:rid, user_id:uid,
+          display_name:"Player " + uid.slice(0,4),
+          x:x, y:y, updated_at:new Date().toISOString()
+        }, {onConflict:"room_id,user_id"});
+      if (writeError) throw writeError;
+      const cutoff = new Date(Date.now()-30000).toISOString();
+      const {data, error} = await db.from("avatar_positions")
+        .select("user_id,display_name,x,y,updated_at")
+        .eq("room_id",rid).gte("updated_at",cutoff);
+      if (error) throw error;
+      if (g !== generation) return;
+      render(data || []);
+      status("Connected • " + (data || []).length + " player(s) online");
+    } catch(e) {
+      if (g === generation) status("Sync error: " + e.message);
+    } finally { busy = false; }
+  }
+
+  el("jvLoad").onclick = async () => {
+    try {
+      await currentUser();
+      const {data,error} = await db.from("shared_rooms")
+        .select("id,name");
+      if(error) throw error;
+      const select = el("jvRoomSelect");
+      select.replaceChildren();
+      (data || []).forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r.id;
+        opt.textContent = r.name;
+        select.append(opt);
+      });
+      status(data?.length ? "Select a room and enter." : "No shared rooms found.");
+    } catch(e) { status(e.message); }
+  };
+
+  el("jvEnter").onclick = async () => {
+    if(room) return;
+    const rid = el("jvRoomSelect").value;
+    if(!rid) { status("Load and select a room first."); return; }
+    try {
+      const u = await currentUser();
+      uid = u.id; room = rid; generation++;
+      x = 35 + Math.random()*30; y = 78;
+      el("jvStage").style.display = "block";
+      el("jvEnter").disabled = true;
+      el("jvLoad").disabled = true;
+      el("jvRoomSelect").disabled = true;
+      el("jvLeave").disabled = false;
+      await sync();
+      timer = setInterval(sync,2000);
+    } catch(e) { status(e.message); }
+  };
+
+  el("jvStage").onclick = e => {
+    if(!room) return;
+    const r = el("jvStage").getBoundingClientRect();
+    x = Math.max(5,Math.min(95,100*(e.clientX-r.left)/r.width));
+    y = Math.max(65,Math.min(95,100*(e.clientY-r.top)/r.height));
+    sync();
+  };
+
+  el("jvLeave").onclick = async () => {
+    const rid = room, id = uid;
+    clearInterval(timer); room = null; generation++;
+    el("jvStage").style.display = "none";
+    el("jvActors").replaceChildren();
+    el("jvEnter").disabled = false;
+    el("jvLoad").disabled = false;
+    el("jvRoomSelect").disabled = false;
+    el("jvLeave").disabled = true;
+    try {
+      const {error} = await db.from("avatar_positions").delete()
+        .eq("room_id",rid).eq("user_id",id);
+      if(error) throw error;
+      status("You left the room.");
+    } catch(e) { status("Exit cleanup: " + e.message); }
+  };
+})();
+</script>
 </body>
 </html>
