@@ -391,7 +391,7 @@ init();
   el("refreshShared").onclick = listRooms;
 })();
 </script>
- <!-- JeevanVerse Step 13D.2: Multiplayer -->
+<!-- JeevanVerse Step 13D.3: Session-based multiplayer -->
 <section id="jvMulti" style="padding:16px;margin:16px auto;max-width:850px;background:#172033;color:white;border-radius:16px;">
   <h2>Multiplayer World</h2>
   <button id="jvLoad">Load My Shared Rooms</button>
@@ -400,9 +400,7 @@ init();
   <button id="jvLeave" disabled>Leave Room</button>
   <p id="jvStatus" role="status">Load your shared rooms to begin.</p>
   <div id="jvStage" style="display:none;position:relative;height:320px;overflow:hidden;border-radius:12px;touch-action:manipulation;background:linear-gradient(#e4d9c6 0%,#e4d9c6 55%,#b98e69 55%,#99704e 100%);">
-    <div style="position:absolute;top:12px;left:12px;background:#ffffffaa;color:#222;padding:5px 10px;border-radius:8px;font-size:12px;pointer-events:none;">
-      Click or tap the floor to move
-    </div>
+    <div style="position:absolute;top:12px;left:12px;background:#ffffffaa;color:#222;padding:5px 10px;border-radius:8px;font-size:12px;pointer-events:none;">Tap the floor to move</div>
     <div id="jvActors"></div>
   </div>
 </section>
@@ -410,12 +408,12 @@ init();
 (() => {
   const el = id => document.getElementById(id);
   const status = msg => el("jvStatus").textContent = msg;
+  const sid = crypto.randomUUID();
   const actors = new Map();
-  let room = null, uid = null, channel = null;
-  let timer = null, generation = 0, busy = false;
-  let live = false, entering = false;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let room = null, uid = null, channel = null, timer = null;
+  let live = false, entering = false, busy = false, generation = 0;
   let x = 50, y = 78;
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
   async function currentUser() {
     const {data, error} = await db.auth.getUser();
@@ -427,16 +425,15 @@ init();
     const name = el("name")?.value.trim() || "Guest";
     const style = el("style")?.value;
     return {
-      display_name: name.slice(0, 60),
+      display_name: name.slice(0,60),
       avatar_style: ["🧑","👩","🧔"].includes(style) ? style : "🧑"
     };
   }
 
-  function draw(r) {
-    if (!r || typeof r.user_id !== "string") return;
+  function draw(key, r, isSelf = false) {
     const px = Number(r.x), py = Number(r.y);
     if (!Number.isFinite(px) || !Number.isFinite(py)) return;
-    let a = actors.get(r.user_id);
+    let a = actors.get(key);
     if (!a) {
       const node = document.createElement("div");
       node.style.cssText = "position:absolute;transform:translate(-50%,-100%);text-align:center;pointer-events:none;transition:left .25s ease,top .25s ease;";
@@ -446,29 +443,35 @@ init();
       body.style.cssText = "font-size:42px;line-height:1.2;";
       node.append(label, body);
       el("jvActors").append(node);
-      a = {node, label, body, seen: Date.now(), liveAt: 0};
-      actors.set(r.user_id, a);
+      a = {node, label, body, seen:0};
+      actors.set(key, a);
     }
-    a.node.style.left = clamp(px, 5, 95) + "%";
-    a.node.style.top = clamp(py, 65, 95) + "%";
+    a.node.style.left = clamp(px,5,95) + "%";
+    a.node.style.top = clamp(py,65,95) + "%";
     a.node.style.zIndex = String(Math.round(py));
     a.label.textContent = String(r.display_name || "Guest").slice(0,60)
-      + (r.user_id === uid ? " (You)" : "");
+      + (isSelf ? " (You)" : "");
     a.body.textContent = ["🧑","👩","🧔"].includes(r.avatar_style)
       ? r.avatar_style : "🧑";
     a.seen = Date.now();
   }
 
-  async function broadcastMove() {
+  function removeActor(key) {
+    const a = actors.get(key);
+    if (a) a.node.remove();
+    actors.delete(key);
+  }
+
+  async function send(event, payload) {
     if (!channel || !live || !room) return;
     try {
-      await channel.send({
-        type: "broadcast", event: "move",
-        payload: {user_id: uid, ...profile(), x, y}
-      });
-    } catch(e) {
-      console.warn("Broadcast failed", e);
-    }
+      const result = await channel.send({type:"broadcast", event, payload});
+      if (result !== "ok") console.warn("Broadcast:", result);
+    } catch(e) { console.warn(e); }
+  }
+
+  function move() {
+    return send("move", {sid, user_id:uid, ...profile(), x, y});
   }
 
   async function sync() {
@@ -477,41 +480,35 @@ init();
     busy = true;
     try {
       const {error: writeError} = await db.from("avatar_positions")
-        .upsert({
-          room_id: rid, user_id: id, ...profile(),
-          x, y, updated_at: new Date().toISOString()
-        }, {onConflict:"room_id,user_id"});
+        .upsert({room_id:rid, user_id:id, ...profile(), x, y,
+          updated_at:new Date().toISOString()}, {onConflict:"room_id,user_id"});
       if (writeError) throw writeError;
-      const cutoff = new Date(Date.now() - 30000).toISOString();
-      const {data, error} = await db.from("avatar_positions")
+      const cutoff = new Date(Date.now()-30000).toISOString();
+      const {data,error} = await db.from("avatar_positions")
         .select("user_id,display_name,avatar_style,x,y,updated_at")
-        .eq("room_id", rid).gte("updated_at", cutoff);
+        .eq("room_id",rid).gte("updated_at",cutoff);
       if (error) throw error;
       if (g !== generation) return;
       const present = new Set();
       for (const r of data || []) {
-        present.add(r.user_id);
-        if (r.user_id === id) {
-          draw({...r, ...profile(), x, y});
-        } else {
-          const a = actors.get(r.user_id);
-          if (!a || Date.now() - a.liveAt > 6000) draw(r);
-        }
+        if (r.user_id === id) continue;
+        const key = "db:" + r.user_id;
+        present.add(key);
+        // Prefer a live session over a database checkpoint.
+        const hasLive = [...actors.values()].some(a =>
+          a.remoteUser === r.user_id && Date.now()-a.seen < 15000);
+        if (!hasLive) draw(key,r);
       }
-      for (const [key, a] of actors) {
-        if (key !== id && !present.has(key) &&
-            Date.now() - a.liveAt > 6000) {
-          a.node.remove();
-          actors.delete(key);
-        }
+      for (const [key,a] of actors) {
+        if (key === sid) continue;
+        if (key.startsWith("db:") ? !present.has(key) : Date.now()-a.seen > 20000)
+          removeActor(key);
       }
       status((live ? "Live connected" : "Database sync")
         + " • " + actors.size + " player(s)");
     } catch(e) {
       if (g === generation) status("Sync error: " + e.message);
-    } finally {
-      busy = false;
-    }
+    } finally { busy = false; }
   }
 
   el("jvLoad").onclick = async () => {
@@ -523,9 +520,7 @@ init();
       select.replaceChildren();
       for (const r of data || []) {
         const opt = document.createElement("option");
-        opt.value = r.id;
-        opt.textContent = r.name;
-        select.append(opt);
+        opt.value = r.id; opt.textContent = r.name; select.append(opt);
       }
       status(data?.length ? "Select a room and enter." : "No shared rooms found.");
     } catch(e) { status(e.message); }
@@ -535,13 +530,12 @@ init();
     if (room || entering) return;
     const rid = el("jvRoomSelect").value;
     if (!rid) { status("Load and select a room first."); return; }
-    entering = true;
-    el("jvEnter").disabled = true;
+    entering = true; el("jvEnter").disabled = true;
     try {
       const u = await currentUser();
-      const {data: sessionData, error: sessionError} = await db.auth.getSession();
-      if (sessionError || !sessionData.session) throw new Error("Sign in again.");
-      await db.realtime.setAuth(sessionData.session.access_token);
+      const {data,error} = await db.auth.getSession();
+      if (error || !data.session) throw new Error("Sign in again.");
+      await db.realtime.setAuth(data.session.access_token);
       uid = u.id; room = rid; generation++;
       const g = generation;
       x = 35 + Math.random()*30; y = 78;
@@ -549,23 +543,31 @@ init();
       el("jvLoad").disabled = true;
       el("jvRoomSelect").disabled = true;
       el("jvLeave").disabled = false;
-      draw({user_id:uid, ...profile(), x, y});
+      draw(sid,{...profile(),x,y},true);
       channel = db.channel("jv-room:" + rid, {
-        config: {private:true, broadcast:{self:false}}
+        config:{private:true,broadcast:{self:false}}
       });
-      channel.on("broadcast", {event:"move"}, ({payload}) => {
-        if (g !== generation || !payload || payload.user_id === uid) return;
-        draw(payload);
-        const a = actors.get(payload.user_id);
-        if (a) a.liveAt = Date.now();
+      channel.on("broadcast",{event:"move"},({payload:p}) => {
+        if (g !== generation || !p || typeof p.sid !== "string" ||
+            p.sid === sid || typeof p.user_id !== "string") return;
+        const key = p.sid;
+        removeActor("db:" + p.user_id);
+        draw(key,p);
+        const a = actors.get(key);
+        if (a) a.remoteUser = p.user_id;
+      }).on("broadcast",{event:"leave"},({payload:p}) => {
+        if (g === generation && p?.sid && p.sid !== sid) removeActor(p.sid);
       }).subscribe(state => {
         if (g !== generation) return;
         live = state === "SUBSCRIBED";
-        status(live ? "Live connected" : "Using database sync: " + state);
-        if (live) broadcastMove();
+        status(live ? "Live connected" : "Database sync: " + state);
+        if (live) move();
       });
       await sync();
-      if (g === generation) timer = setInterval(sync, 5000);
+      if (g === generation) timer = setInterval(() => {
+        if (live) move();
+        sync();
+      },5000);
     } catch(e) {
       status("Room entry: " + e.message);
       if (!room) el("jvEnter").disabled = false;
@@ -575,29 +577,26 @@ init();
   el("jvStage").onclick = e => {
     if (!room) return;
     const r = el("jvStage").getBoundingClientRect();
-    x = clamp(100*(e.clientX-r.left)/r.width, 5, 95);
-    y = clamp(100*(e.clientY-r.top)/r.height, 65, 95);
-    draw({user_id:uid, ...profile(), x, y});
-    if (live) broadcastMove();
-    else sync();
+    x = clamp(100*(e.clientX-r.left)/r.width,5,95);
+    y = clamp(100*(e.clientY-r.top)/r.height,65,95);
+    draw(sid,{...profile(),x,y},true);
+    if (live) move(); else sync();
   };
 
   el("jvLeave").onclick = async () => {
-    const rid = room, id = uid, oldChannel = channel;
-    if (!rid) return;
+    if (!room) return;
+    const oldChannel = channel;
+    el("jvLeave").disabled = true;
+    await send("leave",{sid});
     clearInterval(timer);
     room = null; channel = null; live = false; generation++;
     el("jvStage").style.display = "none";
-    el("jvActors").replaceChildren();
-    actors.clear();
-    el("jvLeave").disabled = true;
+    el("jvActors").replaceChildren(); actors.clear();
     try {
       if (oldChannel) await db.removeChannel(oldChannel);
-      const {error} = await db.from("avatar_positions").delete()
-        .eq("room_id",rid).eq("user_id",id);
-      if (error) throw error;
+      // Keep the account checkpoint: another device may still be using it.
       status("You left the room.");
-    } catch(e) { status("Exit cleanup: " + e.message); }
+    } catch(e) { status("Exit: " + e.message); }
     finally {
       el("jvEnter").disabled = false;
       el("jvLoad").disabled = false;
@@ -605,6 +604,6 @@ init();
     }
   };
 })();
-</script>
- </body>
+</script> 
+</body>
 </html>
