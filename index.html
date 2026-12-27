@@ -540,6 +540,14 @@ init();
   <button id="jvEnter">Enter Room</button>
   <button id="jvLeave" disabled>Leave Room</button>
   <p id="jvStatus" role="status">Load your shared rooms to begin.</p>
+  <div id="jvChat" hidden>
+    <div class="controls">
+      <label>Send to <select id="jvTarget"><option value="group">Everyone in room</option></select></label>
+      <input id="jvMessage" maxlength="160" placeholder="Type a short message">
+      <button id="jvSend" type="button">Send</button>
+    </div>
+    <p id="jvChatStatus" role="status">Individual selection filters display only; other room members may inspect messages. Do not send private information.</p>
+  </div>
   <div id="jvStage" style="display:none;position:relative;height:320px;overflow:hidden;border-radius:12px;touch-action:manipulation;background:linear-gradient(#e4d9c6 0%,#e4d9c6 55%,#b98e69 55%,#99704e 100%);">
     <div style="position:absolute;top:12px;left:12px;background:#ffffffaa;color:#222;padding:5px 10px;border-radius:8px;font-size:12px;pointer-events:none;">Tap the floor to move</div>
     <div id="jvActors"></div>
@@ -572,6 +580,69 @@ init();
     };
   }
 
+  const bubbles = [];
+  const chatStatus = msg => el("jvChatStatus").textContent = msg;
+  function refreshTargets() {
+    const sel = el("jvTarget"), previous = sel.value;
+    const group = document.createElement("option");
+    group.value = "group"; group.textContent = "Everyone in room";
+    sel.replaceChildren(group);
+    const seen = new Set();
+    for (const a of actors.values()) {
+      if (!a.remoteUser || a.remoteUser === uid || seen.has(a.remoteUser)) continue;
+      seen.add(a.remoteUser);
+      const opt = document.createElement("option");
+      opt.value = a.remoteUser; opt.textContent = a.label.textContent + " (display only)";
+      sel.append(opt);
+    }
+    if ([...sel.options].some(o => o.value === previous)) sel.value = previous;
+  }
+  function clearBubble(b) {
+    clearTimeout(b.timer); b.node.remove();
+    const i = bubbles.indexOf(b); if (i >= 0) bubbles.splice(i,1);
+  }
+  function clearBubbles() { [...bubbles].forEach(clearBubble); }
+  function showBubble(actorKey, text, direct) {
+    const a = actors.get(actorKey);
+    if (!a) return;
+    for (const b of [...bubbles]) if (b.actorKey === actorKey) clearBubble(b);
+    const node = document.createElement("div");
+    node.style.cssText = "position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:white;color:#172033;border:1px solid #b8c5d3;border-radius:12px;padding:7px 10px;font:14px Arial;max-width:180px;width:max-content;overflow-wrap:anywhere;box-shadow:0 2px 6px #0003;pointer-events:none;";
+    node.textContent = (direct ? "To individual: " : "") + text;
+    a.node.append(node);
+    const b = {node,actorKey,timer:null}; bubbles.push(b);
+    b.timer = setTimeout(() => clearBubble(b), 15000);
+    while (bubbles.length > 5) clearBubble(bubbles[0]);
+  }
+  function receiveChat(p) {
+    if (!room || !p || typeof p.text !== "string" || !p.text.trim() ||
+        typeof p.sid !== "string" || p.sid === sid ||
+        typeof p.user_id !== "string" || p.user_id === uid) return;
+    if (p.target !== "group" && p.target !== uid) return;
+    const a = actors.get(p.sid);
+    if (!a || a.remoteUser !== p.user_id) return;
+    showBubble(p.sid,p.text.slice(0,160),p.target !== "group");
+  }
+  async function sendChat() {
+    const input = el("jvMessage"), text = input.value.trim(), target = el("jvTarget").value;
+    if (!room || !live || !text) return;
+    if (target !== "group" && ![...actors.values()].some(a => a.remoteUser === target)) {
+      chatStatus("That player has left. Select another recipient."); refreshTargets(); return;
+    }
+    const g = generation;
+    try {
+      const result = await channel.send({type:"broadcast",event:"room-chat",
+        payload:{sid,user_id:uid,target,text:text.slice(0,160)}});
+      if (g !== generation) return;
+      if (result !== "ok") { chatStatus("Message not sent. Try again."); return; }
+      showBubble(sid,text,target !== "group");
+      input.value = ""; chatStatus("Individual selection filters display only; do not send private information.");
+    } catch(e) { chatStatus("Message not sent. Try again."); }
+  }
+  el("jvSend").onclick = sendChat;
+  el("jvMessage").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); sendChat(); }
+  });
   function draw(key, r, isSelf = false) {
     const px = Number(r.x), py = Number(r.y);
     if (!Number.isFinite(px) || !Number.isFinite(py)) return;
@@ -612,6 +683,8 @@ init();
     const a = actors.get(key);
     if (a) a.node.remove();
     actors.delete(key);
+    for (const b of [...bubbles]) if (b.actorKey === key) clearBubble(b);
+    refreshTargets();
   }
 
   async function send(event, payload) {
@@ -719,11 +792,15 @@ removeActor("db:" + p.user_id);
         draw(key,p);
         const a = actors.get(key);
         if (a) a.remoteUser = p.user_id;
+        refreshTargets();
+      }).on("broadcast",{event:"room-chat"},({payload:p}) => {
+        if (g === generation) receiveChat(p);
       }).on("broadcast",{event:"leave"},({payload:p}) => {
         if (g === generation && p?.sid && p.sid !== sid) removeActor(p.sid);
       }).subscribe(state => {
         if (g !== generation) return;
         live = state === "SUBSCRIBED";
+        el("jvChat").hidden = !live;
         status(live ? "Live connected" : "Database sync: " + state);
         if (live) move();
       });
@@ -767,8 +844,10 @@ removeActor("db:" + p.user_id);
     await send("leave",{sid});
     clearInterval(timer);
     room = null; channel = null; live = false; generation++;
+    clearBubbles(); el("jvChat").hidden = true;
+    el("jvMessage").value = ""; chatStatus("Individual selection filters display only; do not send private information.");
     el("jvStage").style.display = "none";
-    el("jvActors").replaceChildren(); actors.clear();
+    el("jvActors").replaceChildren(); actors.clear(); refreshTargets();
     try {
       if (oldChannel) await db.removeChannel(oldChannel);
       // Keep the account checkpoint: another device may still be using it.
