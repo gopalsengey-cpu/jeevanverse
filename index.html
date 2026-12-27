@@ -172,6 +172,7 @@ async function loadRoom() {
  $("loginError").textContent = "";
 }));
 function showUser(session) {
+  setTimeout(() => connectPersonal(session), 0);
  if (!session) { clearTimeout(roomTimer); roomDirty = false; roomRevision++; }
  user = session?.user || null;
  $("personalRoom").hidden = !user;
@@ -216,6 +217,39 @@ $("logout").onclick = async () => {
 };
 let roomTimer = null, roomDirty = false, roomSaving = false;
 let roomRevision = 0;
+let personalChannel = null, personalGeneration = 0, personalLive = false;
+let personalLastLive = 0;
+const personalDevice = crypto.randomUUID();
+async function connectPersonal(session) {
+ const g = ++personalGeneration;
+ const old = personalChannel;
+ personalChannel = null; personalLive = false; personalLastLive = 0;
+ if (old) await db.removeChannel(old);
+ if (!session || user?.id !== session.user.id || g !== personalGeneration) return;
+ try {
+   await db.realtime.setAuth(session.access_token);
+   if (g !== personalGeneration || user?.id !== session.user.id) return;
+   const ch = db.channel("jv-personal:" + session.user.id, {config:{private:true,broadcast:{self:false}}});
+   personalChannel = ch;
+   ch.on("broadcast", {event:"position"}, ({payload:p}) => {
+     if (g !== personalGeneration || !user || !p || p.device === personalDevice) return;
+     const x = Number(p.x), y = Number(p.y);
+     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+     personalLastLive = Date.now();
+     avatar.style.left = Math.max(8,Math.min(92,x)) + "%";
+     avatar.style.top = Math.max(60,Math.min(88,y)) + "%";
+   }).subscribe(state => {
+     if (g === personalGeneration) personalLive = state === "SUBSCRIBED";
+   });
+ } catch(e) { console.warn("Personal realtime:",e); }
+}
+function broadcastPersonalPosition() {
+ if (!personalLive || !personalChannel || !user) return;
+ personalLastLive = Date.now();
+ personalChannel.send({type:"broadcast",event:"position",payload:{device:personalDevice,
+   x:parseFloat(avatar.style.left),y:parseFloat(avatar.style.top)}}).catch(e => console.warn(e));
+}
+room.addEventListener("click", broadcastPersonalPosition);
 function roomSnapshot() {
  return {photo:avatarPhoto,name:$("name").value,style:$("style").value,theme:$("theme").value,
    left:avatar.style.left,top:avatar.style.top};
@@ -275,11 +309,11 @@ function scheduleRoomSave() {
 room.addEventListener("click",scheduleRoomSave);
 $("save").onclick = () => { if (!user) return status("Sign in first."); roomDirty = true; saveRoom(); };
 setInterval(async () => {
- if (!user || roomDirty || roomSaving) return;
+ if (!user || roomDirty || roomSaving || Date.now()-personalLastLive < 5000) return;
  const id = user.id, rev = roomRevision;
  try {
    const {data,error} = await db.from("rooms").select("room_data").eq("user_id",id).maybeSingle();
-   if (error || !data || user?.id !== id || roomDirty || roomSaving || rev !== roomRevision) return;
+   if (error || !data || user?.id !== id || roomDirty || roomSaving || rev !== roomRevision || Date.now()-personalLastLive < 5000) return;
    if (JSON.stringify(data.room_data) !== JSON.stringify(roomSnapshot())) apply(data.room_data);
  } catch(e) { console.warn("Personal room refresh:",e); }
 }, 3000);
