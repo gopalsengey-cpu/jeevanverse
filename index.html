@@ -83,6 +83,7 @@ pointer-events:none;transition:left .25s,top .25s}
 <option value="🧑">Avatar 1</option>
 <option value="👩">Avatar 2</option>
 <option value="🧔">Avatar 3</option>
+<option value="photo">My photo</option>
 </select>
 <select id="theme">
 <option value="warm">Warm home</option>
@@ -90,9 +91,9 @@ pointer-events:none;transition:left .25s,top .25s}
 <option value="green">Nature home</option>
 </select>
 </div>
-<div class="controls">
-<label>Choose avatar photo <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<button id="removePhoto" type="button">Remove photo</button>
+<div class="controls" id="photoControls" hidden>
+<label>Choose or change photo <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button id="removePhoto" type="button" hidden>Remove photo</button>
 </div>
 <p id="photoStatus" role="status"></p>
 <div id="room">
@@ -127,9 +128,12 @@ function status(s) { $("status").textContent = s; }
 let avatarPhoto = "";
 function renderPhoto() {
  const valid = typeof avatarPhoto === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatarPhoto);
- $("photoFace").hidden = !valid;
- $("face").hidden = valid;
- if (valid) $("photoFace").src = avatarPhoto;
+ $("photoControls").hidden = $("style").value !== "photo";
+ $("removePhoto").hidden = !valid;
+ const show = valid && $("style").value === "photo";
+ $("photoFace").hidden = !show;
+ $("face").hidden = show;
+ if (show) $("photoFace").src = avatarPhoto;
  else $("photoFace").removeAttribute("src");
 }
 function update() {
@@ -149,7 +153,7 @@ function apply(data) {
  if (!data || typeof data !== "object") return;
  avatarPhoto = typeof data.photo === "string" ? data.photo : "";
  $("name").value = data.name || "";
- $("style").value = ["🧑","👩","🧔"].includes(data.style) ? data.style : "🧑";
+ $("style").value = ["🧑","👩","🧔","photo"].includes(data.style) ? data.style : "🧑";
  $("theme").value = colors[data.theme] ? data.theme : "warm";
  avatar.style.left = /^\d+(\.\d+)?%$/.test(data.left || "") ? data.left : "50%";
  avatar.style.top = /^\d+(\.\d+)?%$/.test(data.top || "") ? data.top : "70%";
@@ -250,14 +254,15 @@ $("photoFile").onchange = async () => {
    const side = Math.min(img.width,img.height);
    ctx.fillStyle = "white"; ctx.fillRect(0,0,160,160);
    ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
-   avatarPhoto = c.toDataURL("image/jpeg",0.8); update(); scheduleRoomSave();
+   avatarPhoto = c.toDataURL("image/jpeg",0.8); $("style").value = "photo"; update(); scheduleRoomSave();
    $("photoStatus").textContent = "Photo selected. Saving online…";
+   document.dispatchEvent(new Event("jvProfileChanged"));
  } catch(e) { $("photoStatus").textContent = "Could not read this image."; }
  finally { URL.revokeObjectURL(url); $("photoFile").value = ""; }
 };
 $("removePhoto").onclick = () => {
  if (!user) return;
- photoRevision++; avatarPhoto = ""; $("photoFile").value = "";
+ photoRevision++; avatarPhoto = ""; $("style").value = "🧑"; $("photoFile").value = "";
  $("photoStatus").textContent = "Photo removed."; update(); scheduleRoomSave();
 };
 function scheduleRoomSave() {
@@ -528,7 +533,8 @@ init();
     const style = el("style")?.value;
     return {
       display_name: name.slice(0,60),
-      avatar_style: ["🧑","👩","🧔"].includes(style) ? style : "🧑"
+      avatar_style: ["🧑","👩","🧔"].includes(style) ? style : "🧑",
+      photo: style === "photo" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatarPhoto) ? avatarPhoto : ""
     };
   }
 
@@ -553,8 +559,18 @@ init();
     a.node.style.zIndex = String(Math.round(py));
     a.label.textContent = String(r.display_name || "Guest").slice(0,60)
       + (isSelf ? " (You)" : "");
-    a.body.textContent = ["🧑","👩","🧔"].includes(r.avatar_style)
-      ? r.avatar_style : "🧑";
+    const photo = typeof r.photo === "string" && r.photo.length < 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo) ? r.photo : "";
+    if (photo) {
+      if (!a.body.firstElementChild || a.body.firstElementChild.tagName !== "IMG") {
+        const img = document.createElement("img");
+        img.alt = "Avatar photo";
+        img.style.cssText = "width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid white;";
+        a.body.replaceChildren(img);
+      }
+      if (a.body.firstElementChild.getAttribute("src") !== photo) a.body.firstElementChild.src = photo;
+    } else {
+      a.body.textContent = ["🧑","👩","🧔"].includes(r.avatar_style) ? r.avatar_style : "🧑";
+    }
     a.seen = Date.now();
   }
 
@@ -582,7 +598,7 @@ init();
     busy = true;
     try {
       const {error: writeError} = await db.from("avatar_positions")
-        .upsert({room_id:rid, user_id:id, ...profile(), x, y,
+        .upsert({room_id:rid, user_id:id, display_name:profile().display_name, avatar_style:profile().avatar_style, x, y,
           updated_at:new Date().toISOString()}, {onConflict:"room_id,user_id"});
       if (writeError) throw writeError;
       const cutoff = new Date(Date.now()-30000).toISOString();
@@ -688,6 +704,19 @@ removeActor("db:" + p.user_id);
     } finally { entering = false; }
   };
 
+  document.addEventListener("jvProfileChanged", () => {
+    if (room) { draw(sid,{...profile(),x,y},true); if (live) move(); }
+  });
+  ["name","style"].forEach(id => {
+    el(id).addEventListener("change", () => {
+      if (!room) return;
+      draw(sid,{...profile(),x,y},true);
+      if (live) move();
+    });
+  });
+  el("removePhoto").addEventListener("click", () => {
+    if (room) { draw(sid,{...profile(),x,y},true); if (live) move(); }
+  });
   el("jvStage").onclick = e => {
     if (!room) return;
     const r = el("jvStage").getBoundingClientRect();
