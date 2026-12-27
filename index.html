@@ -31,12 +31,57 @@ pointer-events:none;transition:left .25s,top .25s}
 #tag {display:block;background:#182235;color:white;padding:3px 8px;border-radius:10px;font-size:12px}
 #status {min-height:24px;color:#b9e7ff;overflow-wrap:anywhere}
 [hidden] {display:none!important}
+
+body{background:radial-gradient(ellipse at top,#29224d,#101827 65%);color:#f5f3ff}
+main{max-width:920px;padding:clamp(12px,3vw,28px)}
+.jvHero{border:1px solid #625789;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#242044,#40316c);box-shadow:0 12px 36px #0004}
+.jvHeroText{padding:24px 12px 14px}.jvHero h1{font-size:clamp(32px,6vw,54px);margin:6px 0;color:#fff;letter-spacing:-1.5px}.jvHero p{margin:8px 0;color:#e0d9ff}.jvHero svg{display:block;width:100%;height:clamp(120px,25vw,220px)}.jvEyebrow{font-size:11px;letter-spacing:2px;color:#c7b8ff;font-weight:bold}
+.panel,#jvMulti,#personalRoom{border:1px solid #39445e;box-shadow:0 8px 24px #0002}.panel{background:#20283d}button{background:#b6a4ff;color:#1c1638;font-weight:600}button:hover{filter:brightness(1.1)}input,select{background:#f3f1fa;color:#19182b}#personalRoom{margin:16px 0;padding:14px;border-radius:18px;background:#1e293b}#personalRoom h2{margin:4px 0;color:#d6caff}#room{cursor:crosshair}#sharedList{overflow-wrap:anywhere}
+
+</style>
+<style>
+.jvLanding{background:radial-gradient(ellipse at 80% 35%,#34448c,#18205c 60%,#12183d);border:1px solid #505c9a;border-radius:26px;display:flex;align-items:center;flex-wrap:wrap;padding:clamp(20px,4vw,44px);gap:16px;text-align:left;overflow:hidden}
+.jvPitch{flex:1 1 300px}.jvBrand{font-weight:800;font-size:22px;color:#ffc14d;letter-spacing:.3px}
+.jvLanding h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-2px;color:white;margin:22px 0 14px}
+.jvPitch p{line-height:1.5;color:#e1e4ff;min-height:48px}
+.jvChoices{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.jvChoices button{border:2px solid transparent;border-radius:24px;padding:12px 16px;color:#18205c}
+.jvChoices button:nth-child(1){background:#ffc14d}.jvChoices button:nth-child(2){background:#6ee7b0}.jvChoices button:nth-child(3){background:#ff8f82}
+.jvChoices button[aria-pressed=true]{border-color:white}
+#jvStart{background:white;color:#18205c;border-radius:24px;padding:12px 20px}
+.jvPlanet{flex:1 1 230px;max-width:390px;margin:auto}.jvPlanet svg{width:100%;height:auto;display:block}
+.jvPlanet .float{animation:jvFloat 4s ease-in-out infinite}.jvPlanet .twinkle{animation:jvTwinkle 3s ease-in-out infinite alternate}
+@keyframes jvFloat{50%{transform:translateY(-7px)}}@keyframes jvTwinkle{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.jvPlanet *{animation:none!important}}
+body.jvSignedIn .jvLanding{display:none}
 </style>
 </head>
 <body>
 <main>
-<h1>JeevanVerse</h1>
-<p>Live life your way.</p>
+<section class="jvLanding" id="jvLanding">
+<div class="jvPitch"><div class="jvBrand">✦ JeevanVerse</div>
+<h1>Your world,<br>Your space,<br>Your life.</h1>
+<p id="jvPitchText" aria-live="polite">Discover your virtual universe. Create a personal space and meet others in shared rooms.</p>
+<div class="jvChoices" aria-label="Explore features">
+<button type="button" data-jv-pick="world" aria-pressed="false">Explore your world</button>
+<button type="button" data-jv-pick="space" aria-pressed="false">Create your space</button>
+<button type="button" data-jv-pick="life" aria-pressed="false">Enjoy your life</button>
+</div>
+<button type="button" id="jvStart">Enter JeevanVerse ↓</button></div>
+<div class="jvPlanet"><svg viewBox="0 0 500 500" role="img" aria-label="A small living planet with a home, trees and a person, circled by orbiting moons" style="width: 100%; height: auto; display: block">
+<g fill="#ffffff"><circle class="twinkle" cx="40" cy="60" r="4"></circle><circle class="twinkle" cx="450" cy="90" r="3" style="animation-delay: 1s"></circle><circle class="twinkle" cx="70" cy="430" r="3" style="animation-delay: 2s"></circle><circle class="twinkle" cx="430" cy="440" r="5" style="animation-delay: .5s"></circle></g>
+<g fill="none" stroke="#8d97e0" stroke-width="1.5"><circle cx="250" cy="250" r="180"></circle><circle cx="250" cy="250" r="225" stroke-dasharray="4 10"></circle></g>
+<circle cx="250" cy="250" id="jvHalo" r="150" fill="#ffffff" opacity=".18"></circle>
+<g class="float">
+<circle cx="250" cy="250" r="120" fill="#4aa8ff"></circle>
+<path d="M136 286Q190 225 250 275T364 280Q340 368 250 370T136 286Z" fill="#3fbf7f"></path>
+<path d="M205 225h60v50h-60z" fill="#ffffff"></path><path d="M196 228l39-34 39 34z" fill="#ff8f82"></path><path d="M227 250h17v25h-17z" fill="#18205c"></path>
+<path d="M305 245v35" stroke="#7a4b2a" stroke-width="7"></path><circle cx="305" cy="232" r="23" fill="#1f8a5b"></circle>
+<circle cx="177" cy="253" r="9" fill="#ffc14d"></circle><path d="M177 264v22m0-18l-13-12m13 12l14-12m-14 30l-9 15m9-15l9 15" stroke="#ffc14d" stroke-width="5" stroke-linecap="round" fill="none"></path>
+</g>
+<g class="spin"><circle cx="250" cy="70" r="24" fill="#ffc14d"></circle><circle cx="250" cy="430" r="14" fill="#6ee7b0"></circle></g>
+<g class="back"><path d="M475 232l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#ff8f82"></path><circle cx="25" cy="250" r="12" fill="#ffffff"></circle></g>
+</svg></div></section>
 <section class="panel">
 <div id="auth">
 <div class="controls">
@@ -77,6 +122,7 @@ pointer-events:none;transition:left .25s,top .25s}
 </div>
 </section>
 <div id="personalRoom" hidden>
+<h2>🏡 My Space</h2><p>Your personal room · Automatically synced</p>
 <div class="controls">
 <input id="name" placeholder="Virtual name" maxlength="20">
 <select id="style">
@@ -105,8 +151,8 @@ pointer-events:none;transition:left .25s,top .25s}
 <p>Tap the room to move your avatar.</p>
 <div class="controls">
 <button id="save">Save online</button>
-<button id="load">Load online</button>
-<button id="local">Import old device save</button>
+
+
 </div>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
@@ -317,14 +363,6 @@ setInterval(async () => {
    if (JSON.stringify(data.room_data) !== JSON.stringify(roomSnapshot())) apply(data.room_data);
  } catch(e) { console.warn("Personal room refresh:",e); }
 }, 3000);
-$("load").onclick = loadRoom;
-$("local").onclick = () => {
- try {
- const old = JSON.parse(localStorage.getItem("jeevanverse"));
- if(!old) return status("No old save found in this browser.");
- apply(old); status("Old room imported. Click Save online.");
- } catch(e) {status("Could not read the old save.");}
-};
 async function init() {
  update();
  const {data,error} = await db.auth.getSession();
@@ -861,5 +899,23 @@ removeActor("db:" + p.user_id);
   };
 })();
 </script> 
+<script>
+(function(){
+const messages={world:"Discover shared rooms and meet other avatars in real time.",space:"Make My Space your own with an avatar, photo and room theme.",life:"Chat with people in shared rooms and express yourself."};
+const landing=document.getElementById("jvLanding");
+landing.querySelectorAll("[data-jv-pick]").forEach(btn=>btn.addEventListener("click",()=>{
+landing.querySelectorAll("[data-jv-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+document.getElementById("jvPitchText").textContent=messages[btn.dataset.jvPick];
+const colors={world:"#ffc14d",space:"#6ee7b0",life:"#ff8f82"};
+document.getElementById("jvHalo").setAttribute("fill",colors[btn.dataset.jvPick]);
+}));
+document.getElementById("jvStart").addEventListener("click",()=>{
+const auth=document.getElementById("auth");auth.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("email").focus({preventScroll:true});
+});
+const auth=document.getElementById("auth");
+const sync=()=>document.body.classList.toggle("jvSignedIn",auth.hidden);
+new MutationObserver(sync).observe(auth,{attributes:true,attributeFilter:["hidden"]});sync();
+})();
+</script>
 </body>
 </html>
