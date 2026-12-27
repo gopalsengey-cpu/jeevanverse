@@ -50,6 +50,7 @@ pointer-events:none;transition:left .25s,top .25s}
   Forgot password?
 </button>
 </div>
+<p id="loginError" role="alert" style="color:#ff9b9b;margin:4px 0"></p>
 </div>
  <div id="resetPanel" hidden>
   <h2>Reset your password</h2>
@@ -75,6 +76,7 @@ pointer-events:none;transition:left .25s,top .25s}
 <button id="logout">Sign out</button>
 </div>
 </section>
+<div id="personalRoom" hidden>
 <div class="controls">
 <input id="name" placeholder="Virtual name" maxlength="20">
 <select id="style">
@@ -99,6 +101,7 @@ pointer-events:none;transition:left .25s,top .25s}
 <button id="save">Save online</button>
 <button id="load">Load online</button>
 <button id="local">Import old device save</button>
+</div>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 </main>
@@ -146,8 +149,27 @@ async function loadRoom() {
  apply(data.room_data);
  status("Online room loaded.");
 }
+["email","password"].forEach(id => $(id).addEventListener("input", () => {
+ $("loginError").textContent = "";
+}));
 function showUser(session) {
+ if (!session) { clearTimeout(roomTimer); roomDirty = false; roomRevision++; }
  user = session?.user || null;
+ $("personalRoom").hidden = !user;
+ $("sharedRooms").hidden = !user;
+ $("jvMulti").hidden = !user;
+ $("loginError").textContent = "";
+ if (user) {
+   setTimeout(() => {
+     if (user) {
+       $("refreshShared").click();
+       $("jvLoad").click();
+     }
+   }, 0);
+ } else {
+   $("sharedList").replaceChildren();
+   $("jvRoomSelect").replaceChildren();
+ }
  $("auth").hidden = !!user;
  $("account").hidden = !user;
  $("userLabel").textContent = user ? "Signed in: "+user.email : "";
@@ -165,7 +187,7 @@ $("login").onclick = async () => {
  const {data,error} = await db.auth.signInWithPassword({
  email:$("email").value.trim(),password:$("password").value
  });
- if(error) return status(error.message);
+ if(error) { $("loginError").textContent = "Invalid email or password. Please try again."; return; }
  showUser(data.session); await loadRoom();
 };
 $("logout").onclick = async () => {
@@ -173,17 +195,47 @@ $("logout").onclick = async () => {
  if(error) return status(error.message);
  showUser(null); apply({}); status("Signed out.");
 };
-$("save").onclick = async () => {
- if(!user) return status("Sign in before saving online.");
- const room_data = {
- name:$("name").value,style:$("style").value,theme:$("theme").value,
- left:avatar.style.left,top:avatar.style.top
- };
- const {error} = await db.from("rooms").upsert({
- user_id:user.id,room_data,updated_at:new Date().toISOString()
- });
- status(error ? error.message : "Saved online. Sign in on your phone to load.");
-};
+let roomTimer = null, roomDirty = false, roomSaving = false;
+let roomRevision = 0;
+function roomSnapshot() {
+ return {name:$("name").value,style:$("style").value,theme:$("theme").value,
+   left:avatar.style.left,top:avatar.style.top};
+}
+async function saveRoom() {
+ if (!user || roomSaving) return;
+ const id = user.id, rev = roomRevision, room_data = roomSnapshot();
+ roomSaving = true;
+ try {
+   const {error} = await db.from("rooms").upsert({
+     user_id:id,room_data,updated_at:new Date().toISOString()
+   });
+   if (error) throw error;
+   if (user?.id === id && rev === roomRevision) roomDirty = false;
+   if (user?.id === id) status("Personal room saved online.");
+ } catch(e) { if (user?.id === id) status("Save failed: " + e.message); }
+ finally {
+   roomSaving = false;
+   if (user?.id === id && rev !== roomRevision) scheduleRoomSave();
+ }
+}
+function scheduleRoomSave() {
+ if (!user) return;
+ roomDirty = true; roomRevision++;
+ clearTimeout(roomTimer);
+ roomTimer = setTimeout(saveRoom, 600);
+}
+["name","style","theme"].forEach(id => $(id).addEventListener("input",scheduleRoomSave));
+room.addEventListener("click",scheduleRoomSave);
+$("save").onclick = () => { if (!user) return status("Sign in first."); roomDirty = true; saveRoom(); };
+setInterval(async () => {
+ if (!user || roomDirty || roomSaving) return;
+ const id = user.id, rev = roomRevision;
+ try {
+   const {data,error} = await db.from("rooms").select("room_data").eq("user_id",id).maybeSingle();
+   if (error || !data || user?.id !== id || roomDirty || roomSaving || rev !== roomRevision) return;
+   if (JSON.stringify(data.room_data) !== JSON.stringify(roomSnapshot())) apply(data.room_data);
+ } catch(e) { console.warn("Personal room refresh:",e); }
+}, 3000);
 $("load").onclick = loadRoom;
 $("local").onclick = () => {
  try {
@@ -196,6 +248,11 @@ async function init() {
  update();
  const {data,error} = await db.auth.getSession();
  if(error) return status(error.message);
+ if (location.hash.includes("type=recovery")) {
+   $("auth").hidden = true;
+   $("resetPanel").hidden = false;
+   return;
+ }
  showUser(data.session);
  if(user) await loadRoom();
 }
@@ -237,6 +294,9 @@ $("forgotPassword").onclick = async () => {
 // Detect a valid password recovery session
 db.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
+    $("personalRoom").hidden = true;
+    $("sharedRooms").hidden = true;
+    $("jvMulti").hidden = true;
     $("resetPanel").hidden = false;
     $("auth").hidden = true;
     $("account").hidden = true;
@@ -291,7 +351,7 @@ $("resetSubmit").onclick = async () => {
 init();
 </script>
  
-<section class="panel" id="sharedRooms">
+<section class="panel" id="sharedRooms" hidden>
   <h2>Friends &amp; shared rooms</h2>
   <div class="controls">
     <input id="sharedName" maxlength="60"
@@ -392,7 +452,7 @@ init();
 })();
 </script>
 <!-- JeevanVerse Step 13D.3: Session-based multiplayer -->
-<section id="jvMulti" style="padding:16px;margin:16px auto;max-width:850px;background:#172033;color:white;border-radius:16px;">
+<section id="jvMulti" hidden style="padding:16px;margin:16px auto;max-width:850px;background:#172033;color:white;border-radius:16px;">
   <h2>Multiplayer World</h2>
   <button id="jvLoad">Load My Shared Rooms</button>
   <select id="jvRoomSelect" style="padding:8px;max-width:100%;"></select>
@@ -567,11 +627,7 @@ removeActor("db:" + p.user_id);
         draw(key,p);
         const a = actors.get(key);
         if (a) a.remoteUser = p.user_id;
-      }).on("broadcast",{.on("broadcast",{event:"leave"},({payload:p}) => {
-  if (g === generation && p?.sid && p.sid !== sid) {
-    removeActor(p.sid);
-  }
-})},({payload:p}) => {
+      }).on("broadcast",{event:"leave"},({payload:p}) => {
         if (g === generation && p?.sid && p.sid !== sid) removeActor(p.sid);
       }).subscribe(state => {
         if (g !== generation) return;
@@ -622,4 +678,4 @@ removeActor("db:" + p.user_id);
 })();
 </script> 
 </body>
-</html>
+</html> 
