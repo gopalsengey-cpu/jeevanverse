@@ -90,11 +90,16 @@ pointer-events:none;transition:left .25s,top .25s}
 <option value="green">Nature home</option>
 </select>
 </div>
+<div class="controls">
+<label>Choose avatar photo <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button id="removePhoto" type="button">Remove photo</button>
+</div>
+<p id="photoStatus" role="status"></p>
 <div id="room">
 <div class="window"></div><div class="sofa"></div>
 <div class="plant"><div class="leaves"></div><div class="pot"></div></div>
 <div class="rug"></div>
-<div id="avatar"><span id="face">🧑</span><span id="tag">Guest</span></div>
+<div id="avatar"><span id="face">🧑</span><img id="photoFace" alt="Your avatar" hidden style="width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid white"><span id="tag">Guest</span></div>
 </div>
 <p>Tap the room to move your avatar.</p>
 <div class="controls">
@@ -119,7 +124,16 @@ const colors = {
  green:["#d8ebcc","#91ad7d"]
 };
 function status(s) { $("status").textContent = s; }
+let avatarPhoto = "";
+function renderPhoto() {
+ const valid = typeof avatarPhoto === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatarPhoto);
+ $("photoFace").hidden = !valid;
+ $("face").hidden = valid;
+ if (valid) $("photoFace").src = avatarPhoto;
+ else $("photoFace").removeAttribute("src");
+}
 function update() {
+ renderPhoto();
  $("face").textContent = $("style").value;
  $("tag").textContent = $("name").value.trim() || "Guest";
  const [wall,floor] = colors[$("theme").value] || colors.warm;
@@ -133,6 +147,7 @@ room.addEventListener("click", e => {
 });
 function apply(data) {
  if (!data || typeof data !== "object") return;
+ avatarPhoto = typeof data.photo === "string" ? data.photo : "";
  $("name").value = data.name || "";
  $("style").value = ["🧑","👩","🧔"].includes(data.style) ? data.style : "🧑";
  $("theme").value = colors[data.theme] ? data.theme : "warm";
@@ -198,7 +213,7 @@ $("logout").onclick = async () => {
 let roomTimer = null, roomDirty = false, roomSaving = false;
 let roomRevision = 0;
 function roomSnapshot() {
- return {name:$("name").value,style:$("style").value,theme:$("theme").value,
+ return {photo:avatarPhoto,name:$("name").value,style:$("style").value,theme:$("theme").value,
    left:avatar.style.left,top:avatar.style.top};
 }
 async function saveRoom() {
@@ -218,6 +233,33 @@ async function saveRoom() {
    if (user?.id === id && rev !== roomRevision) scheduleRoomSave();
  }
 }
+let photoRevision = 0;
+$("photoFile").onchange = async () => {
+ const file = $("photoFile").files[0];
+ if (!file || !user) return;
+ const rev = ++photoRevision, id = user.id;
+ if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 10*1024*1024) {
+   $("photoStatus").textContent = "Choose a JPG, PNG or WebP under 10 MB."; return;
+ }
+ const url = URL.createObjectURL(file);
+ try {
+   const img = new Image(); img.src = url; await img.decode();
+   if (rev !== photoRevision || user?.id !== id) return;
+   const c = document.createElement("canvas"); c.width = c.height = 160;
+   const ctx = c.getContext("2d");
+   const side = Math.min(img.width,img.height);
+   ctx.fillStyle = "white"; ctx.fillRect(0,0,160,160);
+   ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+   avatarPhoto = c.toDataURL("image/jpeg",0.8); update(); scheduleRoomSave();
+   $("photoStatus").textContent = "Photo selected. Saving online…";
+ } catch(e) { $("photoStatus").textContent = "Could not read this image."; }
+ finally { URL.revokeObjectURL(url); $("photoFile").value = ""; }
+};
+$("removePhoto").onclick = () => {
+ if (!user) return;
+ photoRevision++; avatarPhoto = ""; $("photoFile").value = "";
+ $("photoStatus").textContent = "Photo removed."; update(); scheduleRoomSave();
+};
 function scheduleRoomSave() {
  if (!user) return;
  roomDirty = true; roomRevision++;
@@ -678,4 +720,4 @@ removeActor("db:" + p.user_id);
 })();
 </script> 
 </body>
-</html> 
+</html>
