@@ -550,12 +550,28 @@ init();
       channel.on("broadcast",{event:"move"},({payload:p}) => {
         if (g !== generation || !p || typeof p.sid !== "string" ||
             p.sid === sid || typeof p.user_id !== "string") return;
-        const key = p.sid;
-        removeActor("db:" + p.user_id);
+        // Another device using this account controls our existing avatar.
+if (p.user_id === uid) {
+  const px = Number(p.x);
+  const py = Number(p.y);
+  if (!Number.isFinite(px) || !Number.isFinite(py)) return;
+
+  x = clamp(px, 5, 95);
+  y = clamp(py, 65, 95);
+  draw(sid, {...profile(), x, y}, true);
+  return;
+}
+
+const key = p.sid;
+removeActor("db:" + p.user_id);
         draw(key,p);
         const a = actors.get(key);
         if (a) a.remoteUser = p.user_id;
-      }).on("broadcast",{event:"leave"},({payload:p}) => {
+      }).on("broadcast",{.on("broadcast",{event:"leave"},({payload:p}) => {
+  if (g === generation && p?.sid && p.sid !== sid) {
+    removeActor(p.sid);
+  }
+})},({payload:p}) => {
         if (g === generation && p?.sid && p.sid !== sid) removeActor(p.sid);
       }).subscribe(state => {
         if (g !== generation) return;
