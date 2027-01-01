@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,8 +54,63 @@ main{max-width:920px;padding:clamp(12px,3vw,28px)}
 @media(prefers-reduced-motion:reduce){.jvPlanet *{animation:none!important}}
 body.jvSignedIn .jvLanding{display:none}
 </style>
+<style>
+/* JeevanVerse Spaces v14 — responsive application shell */
+:root{--bg:#10162b;--panel:#1b2640;--muted:#aabbd4;--line:#344463;--accent:#a8e6ff;--gold:#ffc14d}
+body{background:radial-gradient(ellipse at 50% 0,#25366a 0,#141b34 45%,#0d1427 100%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;text-align:left;padding:clamp(12px,3vw,30px)}
+h1,h2,h3{letter-spacing:-.035em}h2{font-size:clamp(21px,3vw,28px);margin:0 0 8px}h3{margin:16px 0 8px;font-size:16px}
+p{line-height:1.5}button,input,select{min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc14d;outline-offset:2px}button{background:#a8e6ff;color:#12213a;border-radius:10px;transition:filter .15s,transform .15s}button:active{transform:translateY(1px)}button:disabled{cursor:not-allowed}input,select{background:#101a31;color:white;border:1px solid #40506b;border-radius:10px}input::placeholder{color:#a4b5ce}select option{color:white;background:#18253c}
+.panel,#personalRoom,#jvMulti{background:linear-gradient(150deg,#24314e,#18243c)!important;border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2.5vw,24px)!important;box-shadow:0 10px 30px #0003;margin:14px 0!important;max-width:none!important}
+.jvLanding{margin-bottom:18px}.jvPlanet{max-width:420px}
+#auth{max-width:620px;margin:auto;text-align:center}#auth .controls{justify-content:center}#auth input{flex:1 1 200px}#login{background:#6ee7b0}#forgotPassword,.secondary{background:#293b58;color:#e6efff;border:1px solid #50617c}
+#account{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#userLabel{margin:0;color:var(--muted);overflow-wrap:anywhere;font-size:13px}.jvAppBrand{font-size:22px;font-weight:800;color:#f5f7ff}
+#jvNav{display:flex;gap:6px;position:sticky;top:6px;z-index:110;padding:6px;background:#131e32ed;border:1px solid #344765;border-radius:16px;backdrop-filter:blur(12px)}
+#jvNav button{flex:1 1 0;background:transparent;color:#b9c8df;border-radius:11px;min-width:0;padding:10px 6px;white-space:nowrap;font-size:15px}
+#jvNav button[aria-pressed=true]{background:#b9e7ff;color:#14233b}
+body[data-jv-view=space] #sharedRooms,body[data-jv-view=space] #jvMulti,body[data-jv-view=space] #jvFriends,body[data-jv-view=world] #personalRoom,body[data-jv-view=world] #jvFriends,body[data-jv-view=friends] #personalRoom,body[data-jv-view=friends] #sharedRooms,body[data-jv-view=friends] #jvMulti{display:none!important}
+.jvHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jvSub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.jvStudio{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--line);padding:14px;border-radius:18px;background:#111c33;margin:12px 0}
+.jvStudioPreview{background:linear-gradient(150deg,#304970,#19253d);border-radius:14px;padding:10px;text-align:center;min-height:130px;display:flex;align-items:center;justify-content:center}
+.jvStudioPreview img{height:160px;max-width:100%;object-fit:contain;border-radius:10px}.jvStudioPreview span{font-size:64px}
+.jvFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jvFields label{font-size:13px;color:#c5d4e9;display:flex;flex-direction:column;gap:6px;min-width:0}.jvFields input,.jvFields select{width:100%;min-width:0}
+#photoStatus,#status,#sharedStatus,#jvStatus,#jvChatStatus,#jvFriendStatus,#jvSharedDecorStatus,#jvPersonalDecorStatus{font-size:13px;color:#c4d6f1;overflow-wrap:anywhere}
+#room,#jvStage{height:clamp(340px,50vw,440px)!important;border:1px solid #7688a4!important;border-radius:17px!important;isolation:isolate;box-shadow:inset 0 -30px 80px #342d2730}
+#room:before,#jvStage:before{content:"";position:absolute;left:0;right:0;top:55%;bottom:0;background:repeating-linear-gradient(0deg,transparent 0 32px,#543b2b22 33px 34px),linear-gradient(90deg,#513c2e22,transparent 40%,#513c2e22);pointer-events:none}
+#room:after,#jvStage:after{content:"";position:absolute;top:54%;height:8px;left:0;right:0;background:#fbf3e1a6;pointer-events:none}
+.window{width:23%;height:30%;top:7%;left:39%;box-shadow:0 7px 18px #23385526;z-index:1;background:linear-gradient(0deg,#9ac8ad 0 25%,#c5e7fa 25% 100%);border:5px solid #fff;overflow:hidden}
+.window:before,.window:after{content:"";position:absolute;background:#fff}.window:before{width:5px;height:100%;left:48%}.window:after{height:5px;width:100%;top:47%}
+#avatar{z-index:75;transform:translate(-50%,-100%);min-width:54px;text-align:center}
+#tag{white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.jvCharacter{display:block;margin:auto;object-fit:contain;max-width:100%;height:112px;width:auto;border-radius:8px;box-shadow:0 2px 8px #0003;outline:2px solid var(--avatar-accent,#f4f2ff)}
+.jvEmoji{display:inline-grid;place-items:center;width:54px;height:54px;font-size:40px;border-radius:50%;outline:3px solid var(--avatar-accent,#fff);background:#ffffff30}.jvStudioPreview .jvEmoji{font-size:54px;width:78px;height:78px}
+.jvPhoto{width:52px;height:52px;object-fit:cover;border-radius:50%;outline:3px solid var(--avatar-accent,#fff)}
+.jvActorLabel{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jvDecorLayer{position:absolute;inset:0;pointer-events:none;z-index:10}
+.jvDecorLayer .jvProp{position:absolute;transform:translate(-50%,-50%) rotate(var(--rotation,0deg));pointer-events:none;border:0;min-height:0;padding:0;background:transparent;color:#172033;box-shadow:none;display:flex;align-items:center;justify-content:center;width:76px;height:66px;outline:0;filter:drop-shadow(0 5px 3px #0003);font-size:42px;line-height:1}
+.jvDecorLayer.editing .jvProp[data-own=true]{pointer-events:auto;cursor:pointer}
+.jvDecorLayer .jvProp.selected{outline:2px dashed #fff;outline-offset:4px;background:#ffffff30}
+.jvProp[data-kind=sofa]{width:112px;height:60px}.jvProp[data-kind=sofa] .jvPropArt{width:100%;height:85%;position:relative;background:#47758f;border:5px solid #31586f;border-radius:13px;box-shadow:0 5px 0 #274658,inset 0 -16px #658eaa}
+.jvProp[data-kind=sofa] .jvPropArt:after{content:"";position:absolute;left:49%;width:3px;top:4px;bottom:10px;background:#31586f}
+.jvProp[data-kind=rug]{width:118px;height:50px}.jvProp[data-kind=rug] .jvPropArt{width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(ellipse,#c29378 0 6px,#f0c7a2 7px 13px);border:2px solid #cb9682}
+.jvProp[data-kind=table] .jvPropArt{position:relative;width:76px;height:45px;border-radius:50%;background:linear-gradient(130deg,#d6ad78,#a2704a);border:3px solid #986141;box-shadow:0 11px 0 -6px #714628,0 21px 0 -14px #714628}
+.jvProp[data-kind=lamp] .jvPropArt{position:relative;width:7px;height:62px;background:#735744;border-radius:3px}.jvProp[data-kind=lamp] .jvPropArt:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:38px;height:25px;background:#f8d58c;border-radius:16px 16px 5px 5px;box-shadow:0 0 15px #fbd77c90}.jvProp[data-kind=lamp] .jvPropArt:after{content:"";position:absolute;bottom:0;width:34px;height:7px;background:#7a624c;left:50%;transform:translateX(-50%);border-radius:50%}
+.jvEditor{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:#121f36}.jvEditor .controls{justify-content:flex-start;margin:8px 0}.jvEditor button{font-size:13px;padding:8px 11px}.jvEditor label{font-size:13px;color:var(--muted)}
+.jvEditor select{font-size:14px}.jvEditor [data-cancel]{background:#334562;color:white}
+#jvMulti .controls,#sharedRooms .controls{justify-content:flex-start}
+#jvChat{margin:12px 0;padding:12px;border:1px solid #415571;border-radius:14px;background:#111d32}#jvChat label{font-size:13px;color:#b9c9df}#jvMessage{flex:1 1 160px;min-width:0}#jvReact{background:#fbd486;color:#17233b}#jvReactionMenu{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#jvReactionMenu button{background:#304562;color:white;font-size:24px;width:45px;padding:6px}
+[data-edge=left] .jvSpeechBubble{left:0!important;transform:none!important}[data-edge=right] .jvSpeechBubble{left:auto!important;right:0!important;transform:none!important}
+.jvReactionBubble{position:absolute;bottom:100%;right:-15px;font-size:35px;line-height:1.1;filter:drop-shadow(0 3px 3px #0004);animation:jvPop .25s ease-out;pointer-events:none}
+@keyframes jvPop{from{transform:scale(.3);opacity:.3}to{transform:scale(1);opacity:1}}
+.jvList{display:grid;gap:8px;margin:10px 0}.jvPerson{padding:12px;border:1px solid #3c4f70;border-radius:13px;background:#111d31;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.jvPerson strong{display:block}.jvPerson small{display:block;color:#b3c6e1;overflow-wrap:anywhere}.jvPerson .actions{display:flex;gap:6px;flex-wrap:wrap}.jvPerson .actions button{font-size:13px;padding:8px 10px}.jvPerson .identity{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}.jvPerson .jvInitial{background:#2d466a;border-radius:50%;display:grid;place-items:center;width:40px;height:40px;color:#d7eaff;font-weight:800;flex:none}
+.jvFriendsGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.jvFriendPanel{border:1px solid #394c6a;background:#141f35;padding:14px;border-radius:15px;min-width:0}#jvProfileDetail{border:1px solid #5e7e9f;border-radius:15px;padding:14px;background:#263a57}
+@media(max-width:650px){.jvStudio{grid-template-columns:1fr;gap:10px}.jvStudioPreview{min-height:110px}.jvStudioPreview img{height:115px}.jvFriendsGrid{grid-template-columns:1fr}.jvCharacter{height:92px}.jvProp[data-kind=sofa]{width:85px}.jvProp[data-kind=rug]{width:92px}.jvProp{font-size:34px!important}.jvFields{grid-template-columns:1fr 1fr}#jvNav button{font-size:13px}.jvLanding h1{letter-spacing:-1px}#jvChat .controls{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+</style>
 </head>
-<body>
+<body data-jv-view="space">
 <main>
 <section class="jvLanding" id="jvLanding">
 <div class="jvPitch"><div class="jvBrand">✦ JeevanVerse</div>
@@ -117,46 +171,48 @@ body.jvSignedIn .jvLanding{display:none}
   <p id="resetStatus" role="status"></p>
 </div>
 <div id="account" hidden>
-<p id="userLabel"></p>
+<div><div class="jvAppBrand">✦ JeevanVerse</div><p id="userLabel"></p></div>
 <button id="logout">Sign out</button>
 </div>
 </section>
+<nav id="jvNav" aria-label="Main navigation" hidden>
+<button type="button" data-view="space" aria-pressed="true">🏡 My Space</button>
+<button type="button" data-view="world" aria-pressed="false">🌐 World</button>
+<button type="button" data-view="friends" aria-pressed="false">👥 Friends</button>
+</nav>
 <div id="personalRoom" hidden>
-<h2>🏡 My Space</h2><p>Your personal room · Automatically synced</p>
-<div class="controls">
-<input id="name" placeholder="Virtual name" maxlength="20">
-<select id="style">
-<option value="🧑">Avatar 1</option>
-<option value="👩">Avatar 2</option>
-<option value="🧔">Avatar 3</option>
-<option value="photo">My photo</option>
-</select>
-<select id="theme">
-<option value="warm">Warm home</option>
-<option value="blue">Ocean home</option>
-<option value="green">Nature home</option>
-</select>
+<div class="jvHeading"><div><h2>My Space</h2><p class="jvSub">Create your avatar and design your room.</p></div><button type="button" id="save" class="secondary">Save now</button></div>
+<div class="jvStudio">
+ <div class="jvStudioPreview" id="jvPreview" aria-label="Avatar preview"></div>
+ <div>
+ <div class="jvFields">
+ <label>Virtual name<input id="name" placeholder="Virtual name" maxlength="20"></label>
+ <label>Avatar<select id="style">
+ <option value="🧑">Avatar 1 · Lehenga</option><option value="👩">Avatar 2 · Saree</option><option value="🧔">Avatar 3 · Classic</option><option value="photo">My photo</option>
+ </select></label>
+ <label>Avatar color / tint<select id="avatarColor">
+ <option value="original">Original</option><option value="rose">Rose</option><option value="emerald">Emerald</option><option value="sapphire">Sapphire</option><option value="violet">Violet</option>
+ </select></label>
+ <label>Room theme<select id="theme"><option value="warm">Warm home</option><option value="blue">Ocean home</option><option value="green">Nature home</option><option value="sunset">Sunset home</option><option value="modern">Modern loft</option></select></label>
+ </div>
+ <p class="jvSub" style="margin:8px 0 0">Color tints the built-in portrait; personal photos keep their real colors and receive a colored outline.</p>
+ <div class="controls" id="photoControls" hidden><label>Choose or change photo <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="removePhoto" type="button" hidden>Remove photo</button></div>
+ <p id="photoStatus" role="status"></p>
+ </div>
 </div>
-<div class="controls" id="photoControls" hidden>
-<label>Choose or change photo <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<button id="removePhoto" type="button" hidden>Remove photo</button>
+<div class="jvEditor" id="jvPersonalDecor">
+ <button type="button" data-edit>Decorate</button>
+ <div data-tools hidden>
+  <div class="controls"><label>Free furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
+ </div>
+ <p id="jvPersonalDecorStatus" role="status" class="jvSub"></p></div>
+<div id="room" aria-label="Your personal room">
+ <div class="window"></div><div id="jvPersonalDecorLayer" class="jvDecorLayer"></div>
+ <div id="avatar"><div id="face"></div><span id="tag">Guest</span></div>
 </div>
-<p id="photoStatus" role="status"></p>
-<div id="room">
-<div class="window"></div><div class="sofa"></div>
-<div class="plant"><div class="leaves"></div><div class="pot"></div></div>
-<div class="rug"></div>
-<div id="avatar"><span id="face">🧑</span><img id="photoFace" alt="Your avatar" hidden style="width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid white"><span id="tag">Guest</span></div>
-</div>
-<p>Tap the room to move your avatar.</p>
-<div class="controls">
-<button id="save">Save online</button>
-
-
-</div>
+<p class="jvSub">Tap the floor to move your avatar. Use Decorate to place, move, rotate or remove furniture.</p>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
-</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const URL_PROJECT = "https://nxoksqbyqokgyckgixqo.supabase.co";
@@ -164,81 +220,210 @@ const KEY = "sb_publishable_UQs-zdyCnn26Qj5WS86kzQ_gIN63z_c";
 const $ = id => document.getElementById(id);
 const db = supabase.createClient(URL_PROJECT, KEY);
 const room = $("room"), avatar = $("avatar");
+// Built-in characters retain legacy avatar_style values for DB compatibility.
+const JV_AVATARS = {"🧑":"jeevanverse-avatar1-lehenga.jpg","👩":"jeevanverse-avatar2-saree.jpg"};
+const JV_STYLES = ["🧑","👩","🧔","photo"];
+const JV_COLORS = {
+  original:{label:"Original",accent:"#f4f2ff",filter:"none"},
+  rose:{label:"Rose",accent:"#ec82ba",filter:"hue-rotate(320deg)"},
+  emerald:{label:"Emerald",accent:"#50e0a2",filter:"hue-rotate(95deg)"},
+  sapphire:{label:"Sapphire",accent:"#81a6ff",filter:"hue-rotate(180deg)"},
+  violet:{label:"Violet",accent:"#cc9bff",filter:"hue-rotate(245deg)"}
+};
+const safeColor = v => Object.hasOwn(JV_COLORS,v) ? v : "original";
+const validPhoto = v => typeof v==="string" && v.length<100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
+function characterInfo(style,photo,color){
+ const c=JV_COLORS[safeColor(color)];
+ if(style==="photo" && validPhoto(photo)) return {src:photo,cls:"jvPhoto",filter:"none",accent:c.accent,emoji:"🧑"};
+ if(Object.hasOwn(JV_AVATARS,style)) return {src:JV_AVATARS[style],cls:"jvCharacter",filter:c.filter,accent:c.accent,emoji:"🧑"};
+ return {src:"",cls:"",filter:"none",accent:c.accent,emoji:style==="🧔"?"🧔":"🧑"};
+}
+function paintCharacter(container,style,photo,color){
+ const d=characterInfo(style,photo,color);
+ container.style.setProperty("--avatar-accent",d.accent);
+ if(d.src){
+  let img=container.querySelector("img");
+  if(!img){img=document.createElement("img");img.alt="Avatar";container.replaceChildren(img);}
+  img.className=d.cls; img.style.filter=d.filter;
+  if(img.dataset.src!==d.src){img.dataset.src=d.src;img.onerror=()=>{if(img.isConnected && img.dataset.src===d.src){container.textContent=d.emoji;}};img.src=d.src;}
+ } else {
+  const icon=document.createElement("span");icon.className="jvEmoji";icon.textContent=d.emoji;
+  container.replaceChildren(icon);container.style.filter="none";
+ }
+}
+// Free starter catalogue; future inventory can reference these stable item IDs.
+const JV_CATALOG = {
+ sofa:{name:"Sofa",icon:""}, rug:{name:"Rug",icon:""}, plant:{name:"Plant",icon:"🪴"},
+ table:{name:"Coffee table",icon:""}, lamp:{name:"Floor lamp",icon:""}, bookshelf:{name:"Bookshelf",icon:"📚"},
+ art:{name:"Wall art",icon:"🖼️"}, flower:{name:"Flowers",icon:"💐"}, chair:{name:"Chair",icon:"🪑"}
+};
+const JV_UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const bound=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cleanItems(items){
+ if(!Array.isArray(items)) return [];
+ const seen=new Set(), result=[];
+ for(const v of items.slice(0,300)){
+  if(!v || !JV_UUID.test(v.id||"") || seen.has(v.id) || !Object.hasOwn(JV_CATALOG,v.kind))continue;
+  const x=Number(v.x),y=Number(v.y),rotation=Number(v.rotation);
+  if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(rotation))continue;
+  seen.add(v.id);result.push({id:v.id,kind:v.kind,x:bound(x,8,92),y:bound(y,10,90),rotation:((Math.round(rotation)%360)+360)%360,owner_id:typeof v.owner_id==="string"?v.owner_id:undefined});
+ }
+ return result;
+}
+function defaultDecor(){return [
+ {id:"50000000-0000-4000-8000-000000000001",kind:"sofa",x:22,y:54,rotation:0},
+ {id:"50000000-0000-4000-8000-000000000002",kind:"plant",x:86,y:49,rotation:0},
+ {id:"50000000-0000-4000-8000-000000000003",kind:"rug",x:52,y:81,rotation:0},
+ {id:"50000000-0000-4000-8000-000000000004",kind:"lamp",x:10,y:51,rotation:0}
+];}
+// Generic click/tap editor supports both personal and member-owned shared furniture.
+function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
+ let editing=false,mode="",selected=null,busy=false;
+ const find=()=>read().find(i=>i.id===selected && canEdit(i));
+ const picker=panel.querySelector("select");
+ Object.entries(JV_CATALOG).forEach(([key,v])=>{const o=document.createElement("option");o.value=key;o.textContent=v.name;picker.append(o);});
+ function setMessage(s){message(s);}
+ function render(){
+  if(!find())selected=null;
+  layer.classList.toggle("editing",editing);
+  const frag=document.createDocumentFragment();
+  for(const item of read()){
+   const n=document.createElement("button");n.type="button";n.className="jvProp";n.dataset.kind=item.kind;n.dataset.own=String(canEdit(item));n.dataset.itemId=item.id;
+   n.classList.toggle("selected",item.id===selected && editing);
+   n.style.left=item.x+"%";n.style.top=item.y+"%";n.style.setProperty("--rotation",item.rotation+"deg");
+   n.title=JV_CATALOG[item.kind].name+(canEdit(item)?"":" (another member's item)");
+   n.setAttribute("aria-label",n.title);n.tabIndex=editing&&canEdit(item)?0:-1;
+   const art=document.createElement("span");art.className="jvPropArt";art.textContent=JV_CATALOG[item.kind].icon; n.append(art);
+   n.addEventListener("click",e=>{
+    if(!editing||!canEdit(item)||mode)return;
+    e.stopPropagation();selected=item.id;mode="";
+    setMessage("Selected "+JV_CATALOG[item.kind].name+". Move, rotate or remove it.");render();
+   });frag.append(n);
+  }layer.replaceChildren(frag);
+  panel.querySelector("[data-edit]").textContent=editing?"Done decorating":"Decorate";
+  panel.querySelector("[data-tools]").hidden=!editing;
+  for(const n of panel.querySelectorAll("[data-selection]"))n.disabled=!find()||busy;
+  panel.querySelector("[data-add]").disabled=busy;
+ }
+ async function change(action,item){
+  if(busy)return;
+  busy=true;render();
+  try{await mutate(action,item);if(action==="remove")selected=null;else selected=item.id;mode="";setMessage(action==="remove"?"Item removed.":"Item updated.");}
+  catch(e){setMessage("Could not save: "+(e.message||e));}
+  finally{busy=false;render();}
+ }
+ panel.querySelector("[data-edit]").onclick=()=>{editing=!editing;selected=null;mode="";setMessage(editing?"Choose a free item, add it, then tap the room.":"Tap the room to move your avatar.");render();};
+ panel.querySelector("[data-add]").onclick=()=>{if(read().filter(canEdit).length>=limit)return setMessage("Item limit reached. Remove an item first.");mode="add";selected=null;setMessage("Tap a spot to place "+JV_CATALOG[picker.value].name+".");render();};
+ panel.querySelector("[data-move]").onclick=()=>{if(find()){mode="move";setMessage("Tap the new position.");}};
+ panel.querySelector("[data-rotate]").onclick=()=>{const i=find();if(i)change("update",{...i,rotation:(i.rotation+45)%360});};
+ panel.querySelector("[data-remove]").onclick=()=>{const i=find();if(i)change("remove",i);};
+ panel.querySelector("[data-cancel]").onclick=()=>{mode="";selected=null;setMessage("Choose an item or finish decorating.");render();};
+ function handle(e){
+  if(!editing)return false;
+  if(busy)return true;
+  if(!mode){setMessage("Choose Add or select one of your items.");return true;}
+  const r=stage.getBoundingClientRect(),x=bound(Math.round(100*(e.clientX-r.left)/r.width*10)/10,8,92),y=bound(Math.round(100*(e.clientY-r.top)/r.height*10)/10,10,90);
+  if(mode==="add"){if(read().filter(canEdit).length<limit)change("add",{id:crypto.randomUUID(),kind:picker.value,x,y,rotation:0});}
+  else if(mode==="move" && find())change("update",{...find(),x,y});
+  return true;
+ }
+ return {render,handle,isEditing:()=>editing,reset(){editing=false;mode="";selected=null;setMessage("");render();}};
+}
+
 let user = null;
 const colors = {
  warm:["#e8d4bc","#b58159"],
  blue:["#c5e7fa","#7697b8"],
- green:["#d8ebcc","#91ad7d"]
+ green:["#d8ebcc","#91ad7d"],
+ sunset:["#f9d2bf","#bd8275"],
+ modern:["#dbe1e8","#98a1af"]
 };
 function status(s) { $("status").textContent = s; }
-let avatarPhoto = "";
-function renderPhoto() {
- const valid = typeof avatarPhoto === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatarPhoto);
- $("photoControls").hidden = $("style").value !== "photo";
- $("removePhoto").hidden = !valid;
- const show = valid && $("style").value === "photo";
- $("photoFace").hidden = !show;
- $("face").hidden = show;
- if (show) $("photoFace").src = avatarPhoto;
- else $("photoFace").removeAttribute("src");
+let avatarPhoto = "", personalItems=defaultDecor(), recoveryMode=false, roomLoaded=false;
+function renderPhoto(){
+ const style=$("style").value,color=$("avatarColor").value;
+ $("photoControls").hidden=style!=="photo";
+ $("removePhoto").hidden=style!=="photo"||!validPhoto(avatarPhoto);
+ paintCharacter($("face"),style,avatarPhoto,color);
+ paintCharacter($("jvPreview"),style,avatarPhoto,color);
 }
-function update() {
+function update(){
  renderPhoto();
- $("face").textContent = $("style").value;
- $("tag").textContent = $("name").value.trim() || "Guest";
- const [wall,floor] = colors[$("theme").value] || colors.warm;
- room.style.background = `linear-gradient(${wall} 0 55%,${floor} 55%)`;
+ $("tag").textContent=$("name").value.trim()||"Guest";
+ const [wall,floor]=colors[$("theme").value]||colors.warm;
+ room.style.background=`linear-gradient(${wall} 0 55%,${floor} 55%)`;
 }
-["name","style","theme"].forEach(id => $(id).addEventListener("input",update));
-room.addEventListener("click", e => {
- const r = room.getBoundingClientRect();
- avatar.style.left = Math.max(8,Math.min(92,100*(e.clientX-r.left)/r.width))+"%";
- avatar.style.top = Math.max(60,Math.min(88,100*(e.clientY-r.top)/r.height))+"%";
+const personalEditor=makeEditor({
+ panel:$("jvPersonalDecor"),stage:room,layer:$("jvPersonalDecorLayer"),read:()=>personalItems,
+ canEdit:()=>!!user,limit:24,message:s=>$("jvPersonalDecorStatus").textContent=s,
+ mutate:async(action,item)=>{
+  if(!user||!roomLoaded)throw new Error("Wait for My Space to load.");
+  if(action==="add")personalItems.push(item);
+  else if(action==="remove")personalItems=personalItems.filter(i=>i.id!==item.id);
+  else personalItems=personalItems.map(i=>i.id===item.id?item:i);
+  scheduleRoomSave();
+ }
 });
-function apply(data) {
- if (!data || typeof data !== "object") return;
- avatarPhoto = typeof data.photo === "string" ? data.photo : "";
- $("name").value = data.name || "";
- $("style").value = ["🧑","👩","🧔","photo"].includes(data.style) ? data.style : "🧑";
- $("theme").value = colors[data.theme] ? data.theme : "warm";
- avatar.style.left = /^\d+(\.\d+)?%$/.test(data.left || "") ? data.left : "50%";
- avatar.style.top = /^\d+(\.\d+)?%$/.test(data.top || "") ? data.top : "70%";
- update();
+["name","style","theme","avatarColor"].forEach(id=>$(id).addEventListener("input",update));
+room.addEventListener("click",e=>{
+ if(!user||!roomLoaded||personalEditor.handle(e))return;
+ const r=room.getBoundingClientRect();
+ avatar.style.left=bound(100*(e.clientX-r.left)/r.width,8,92)+"%";
+ avatar.style.top=bound(100*(e.clientY-r.top)/r.height,60,92)+"%";
+ broadcastPersonalPosition();scheduleRoomSave();
+});
+function normalizedRoom(data={}){
+ const pos=(v,a,b,f)=>typeof v==="string"&&/^\d+(\.\d+)?%$/.test(v)?bound(parseFloat(v),a,b)+"%":f;
+ return {photo:validPhoto(data.photo)?data.photo:"",name:typeof data.name==="string"?data.name.slice(0,20):"",style:JV_STYLES.includes(data.style)?data.style:"🧑",
+ theme:Object.hasOwn(colors,data.theme)?data.theme:"warm",color:safeColor(data.color),
+ left:pos(data.left,8,92,"50%"),top:pos(data.top,60,92,"78%"),
+ decor:Array.isArray(data.decor)?cleanItems(data.decor).slice(0,24):defaultDecor()};
 }
-async function loadRoom() {
- if (!user) return status("Sign in first.");
- const {data,error} = await db.from("rooms").select("room_data")
- .eq("user_id",user.id).maybeSingle();
- if (error) return status(error.message);
- if (!data) return status("No online room yet. Customize and save one.");
- apply(data.room_data);
- status("Online room loaded.");
+function apply(data){
+ if(!data||typeof data!=="object")return;
+ const d=normalizedRoom(data);
+ avatarPhoto=d.photo;$("name").value=d.name;$("style").value=d.style;$("theme").value=d.theme;$("avatarColor").value=d.color;
+ avatar.style.left=d.left;avatar.style.top=d.top;personalItems=d.decor;update();personalEditor.render();
+}
+async function loadRoom(){
+ if(!user)return;
+ const id=user.id,rev=roomRevision;
+ const {data,error}=await db.from("rooms").select("room_data").eq("user_id",id).maybeSingle();
+ if(user?.id!==id||rev!==roomRevision)return;
+ if(error){status("Room load failed: "+error.message+" — sign out and try again.");return;}
+ apply(data?.room_data||{});roomLoaded=true;
+ $("personalRoom").inert=false;
+ status(data?"My Space loaded.":"Your My Space is ready. Changes save automatically.");
+ document.dispatchEvent(new Event("jvProfileChanged"));
 }
 ["email","password"].forEach(id => $(id).addEventListener("input", () => {
  $("loginError").textContent = "";
 }));
-function showUser(session) {
-  setTimeout(() => connectPersonal(session), 0);
- if (!session) { clearTimeout(roomTimer); roomDirty = false; roomRevision++; }
- user = session?.user || null;
- $("personalRoom").hidden = !user;
- $("sharedRooms").hidden = !user;
- $("jvMulti").hidden = !user;
- $("loginError").textContent = "";
- if (user) {
-   setTimeout(() => {
-     if (user) {
-       $("refreshShared").click();
-       $("jvLoad").click();
-     }
-   }, 0);
- } else {
-   $("sharedList").replaceChildren();
-   $("jvRoomSelect").replaceChildren();
+function setView(view){
+ if(!["space","world","friends"].includes(view))view="space";
+ document.body.dataset.jvView=view;
+ $("jvNav").querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+ document.dispatchEvent(new Event("jvViewChanged"));
+}
+$("jvNav").querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+function showUser(session){
+ const next=session?.user||null,changed=user?.id!==next?.id;
+ if(changed||!next){
+  clearTimeout(roomTimer);roomDirty=false;roomRevision++;roomLoaded=false;
+  photoRevision++;personalEditor.reset();apply({});
+  $("personalRoom").inert=true;
  }
- $("auth").hidden = !!user;
- $("account").hidden = !user;
- $("userLabel").textContent = user ? "Signed in: "+user.email : "";
+ user=next;
+ setTimeout(()=>connectPersonal(session),0);
+ ["personalRoom","sharedRooms","jvMulti","jvFriends","jvNav"].forEach(id=>$(id).hidden=!user);
+ $("loginError").textContent="";
+ $("auth").hidden=!!user||recoveryMode;$("account").hidden=!user;
+ $("jvLanding").hidden=!!user||recoveryMode;
+ $("userLabel").textContent=user?"Signed in: "+user.email:"";
+ if(changed||!user){document.dispatchEvent(new Event("jvAccountChanged"));setView("space");}
+ if(user){
+  setTimeout(()=>{if(user?.id===next.id){$("refreshShared").click();$("jvLoad").click();}},0);
+ }else{$("sharedList").replaceChildren();$("jvRoomSelect").replaceChildren();$("photoStatus").textContent="";}
 }
 $("register").onclick = async () => {
  const {error,data} = await db.auth.signUp({
@@ -257,6 +442,8 @@ $("login").onclick = async () => {
  showUser(data.session); await loadRoom();
 };
 $("logout").onclick = async () => {
+ if(roomDirty&&roomLoaded){await saveRoom();if(roomDirty){status("Unsaved room changes. Use Save now and retry sign out.");return;}}
+ document.dispatchEvent(new Event("jvExitRoom"));
  const {error} = await db.auth.signOut();
  if(error) return status(error.message);
  showUser(null); apply({}); status("Signed out.");
@@ -278,7 +465,7 @@ async function connectPersonal(session) {
    const ch = db.channel("jv-personal:" + session.user.id, {config:{private:true,broadcast:{self:false}}});
    personalChannel = ch;
    ch.on("broadcast", {event:"position"}, ({payload:p}) => {
-     if (g !== personalGeneration || !user || !p || p.device === personalDevice) return;
+     if (g !== personalGeneration || !user || !roomLoaded || !p || p.device === personalDevice || roomDirty) return;
      const x = Number(p.x), y = Number(p.y);
      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
      personalLastLive = Date.now();
@@ -295,13 +482,12 @@ function broadcastPersonalPosition() {
  personalChannel.send({type:"broadcast",event:"position",payload:{device:personalDevice,
    x:parseFloat(avatar.style.left),y:parseFloat(avatar.style.top)}}).catch(e => console.warn(e));
 }
-room.addEventListener("click", broadcastPersonalPosition);
-function roomSnapshot() {
- return {photo:avatarPhoto,name:$("name").value,style:$("style").value,theme:$("theme").value,
-   left:avatar.style.left,top:avatar.style.top};
+
+function roomSnapshot(){
+ return normalizedRoom({photo:avatarPhoto,name:$("name").value,style:$("style").value,theme:$("theme").value,color:$("avatarColor").value,left:avatar.style.left,top:avatar.style.top,decor:personalItems});
 }
 async function saveRoom() {
- if (!user || roomSaving) return;
+ if (!user || !roomLoaded || roomSaving) return;
  const id = user.id, rev = roomRevision, room_data = roomSnapshot();
  roomSaving = true;
  try {
@@ -320,7 +506,7 @@ async function saveRoom() {
 let photoRevision = 0;
 $("photoFile").onchange = async () => {
  const file = $("photoFile").files[0];
- if (!file || !user) return;
+ if (!file || !user || !roomLoaded) return;
  const rev = ++photoRevision, id = user.id;
  if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 10*1024*1024) {
    $("photoStatus").textContent = "Choose a JPG, PNG or WebP under 10 MB."; return;
@@ -341,37 +527,42 @@ $("photoFile").onchange = async () => {
  finally { URL.revokeObjectURL(url); $("photoFile").value = ""; }
 };
 $("removePhoto").onclick = () => {
- if (!user) return;
+ if (!user || !roomLoaded) return;
  photoRevision++; avatarPhoto = ""; $("style").value = "🧑"; $("photoFile").value = "";
  $("photoStatus").textContent = "Photo removed."; update(); scheduleRoomSave();
 };
 function scheduleRoomSave() {
- if (!user) return;
+ if (!user || !roomLoaded) return;
  roomDirty = true; roomRevision++;
  clearTimeout(roomTimer);
  roomTimer = setTimeout(saveRoom, 600);
 }
-["name","style","theme"].forEach(id => $(id).addEventListener("input",scheduleRoomSave));
-room.addEventListener("click",scheduleRoomSave);
+["name","style","theme","avatarColor"].forEach(id => $(id).addEventListener("input",scheduleRoomSave));
 $("save").onclick = () => { if (!user) return status("Sign in first."); roomDirty = true; saveRoom(); };
 setInterval(async () => {
- if (!user || roomDirty || roomSaving || Date.now()-personalLastLive < 5000) return;
+ if (!user || !roomLoaded || roomDirty || roomSaving || Date.now()-personalLastLive < 5000) return;
  const id = user.id, rev = roomRevision;
  try {
    const {data,error} = await db.from("rooms").select("room_data").eq("user_id",id).maybeSingle();
    if (error || !data || user?.id !== id || roomDirty || roomSaving || rev !== roomRevision || Date.now()-personalLastLive < 5000) return;
-   if (JSON.stringify(data.room_data) !== JSON.stringify(roomSnapshot())) apply(data.room_data);
+   if (JSON.stringify(normalizedRoom(data.room_data)) !== JSON.stringify(roomSnapshot())) {apply(data.room_data); document.dispatchEvent(new Event("jvProfileChanged"));}
  } catch(e) { console.warn("Personal room refresh:",e); }
 }, 3000);
 async function init() {
  update();
  const {data,error} = await db.auth.getSession();
  if(error) return status(error.message);
- if (location.hash.includes("type=recovery")) {
+ if (recoveryMode || location.hash.includes("type=recovery")) {
+   recoveryMode=true; $("jvLanding").hidden=true;
    $("auth").hidden = true;
    $("resetPanel").hidden = false;
    return;
  }
+ if(data.session){
+  const {data:verified,error:verifyError}=await db.auth.getUser();
+  if(verifyError||!verified.user){showUser(null);status("Please sign in again.");return;}
+ }
+ if(recoveryMode)return;
  showUser(data.session);
  if(user) await loadRoom();
 }
@@ -412,7 +603,11 @@ $("forgotPassword").onclick = async () => {
 
 // Detect a valid password recovery session
 db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" && user) {setTimeout(()=>showUser(null),0);}
   if (event === "PASSWORD_RECOVERY") {
+    recoveryMode=true;
+    setTimeout(()=>showUser(null),0);
+    $("jvLanding").hidden=true;$("jvNav").hidden=true;$("jvFriends").hidden=true;
     $("personalRoom").hidden = true;
     $("sharedRooms").hidden = true;
     $("jvMulti").hidden = true;
@@ -453,7 +648,7 @@ $("resetSubmit").onclick = async () => {
     $("newPassword").value = "";
     $("confirmPassword").value = "";
     $("resetPanel").hidden = true;
-
+    recoveryMode=false;
     const {error: signOutError} =
       await db.auth.signOut();
 
@@ -467,11 +662,10 @@ $("resetSubmit").onclick = async () => {
     $("resetSubmit").disabled = false;
   }
 };
-init();
 </script>
  
 <section class="panel" id="sharedRooms" hidden>
-  <h2>Friends &amp; shared rooms</h2>
+  <h2>Shared rooms</h2><p class="jvSub">Create a room or join using a friend’s invitation link.</p>
   <div class="controls">
     <input id="sharedName" maxlength="60"
       placeholder="Room name">
@@ -552,7 +746,7 @@ init();
     });
     if (error) return message(error.message);
     el("sharedName").value = "";
-    await listRooms();
+    await listRooms(); if(!el("jvLoad").disabled)el("jvLoad").click();
   };
 
   el("joinShared").onclick = async () => {
@@ -565,14 +759,14 @@ init();
     const url = new URL(location.href);
     url.searchParams.delete("invite");
     history.replaceState(null, "", url);
-    await listRooms();
+    await listRooms(); if(!el("jvLoad").disabled)el("jvLoad").click();
   };
   el("refreshShared").onclick = listRooms;
 })();
 </script>
 <!-- JeevanVerse Step 13D.3: Session-based multiplayer -->
 <section id="jvMulti" hidden style="padding:16px;margin:16px auto;max-width:850px;background:#172033;color:white;border-radius:16px;">
-  <h2>Multiplayer World</h2>
+  <h2>Multiplayer World</h2><p class="jvSub">Explore shared spaces, decorate and chat with other avatars.</p>
   <button id="jvLoad">Load My Shared Rooms</button>
   <select id="jvRoomSelect" style="padding:8px;max-width:100%;"></select>
   <button id="jvEnter">Enter Room</button>
@@ -582,13 +776,21 @@ init();
     <div class="controls">
       <label>Send to <select id="jvTarget"><option value="group">Everyone in room</option></select></label>
       <input id="jvMessage" maxlength="160" placeholder="Type a short message">
-      <button id="jvSend" type="button">Send</button>
+      <button id="jvSend" type="button">Send</button><button id="jvReact" type="button" aria-expanded="false" aria-controls="jvReactionMenu">😊 React</button>
     </div>
+    <div id="jvReactionMenu" hidden aria-label="Avatar reactions"></div>
     <p id="jvChatStatus" role="status">Individual selection filters display only; other room members may inspect messages. Do not send private information.</p>
   </div>
+  <div class="jvEditor" id="jvSharedDecor" hidden>
+ <button type="button" data-edit>Decorate</button>
+ <div data-tools hidden>
+  <div class="controls"><label>Free furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
+ </div>
+ <p id="jvSharedDecorStatus" role="status" class="jvSub"></p></div>
+  <p id="jvSharedDecorUnavailable" role="status" class="jvSub"></p>
   <div id="jvStage" style="display:none;position:relative;height:320px;overflow:hidden;border-radius:12px;touch-action:manipulation;background:linear-gradient(#e4d9c6 0%,#e4d9c6 55%,#b98e69 55%,#99704e 100%);">
     <div style="position:absolute;top:12px;left:12px;background:#ffffffaa;color:#222;padding:5px 10px;border-radius:8px;font-size:12px;pointer-events:none;">Tap the floor to move</div>
-    <div id="jvActors"></div>
+    <div class="window"></div><div id="jvSharedDecorLayer" class="jvDecorLayer"></div><div id="jvActors"></div>
   </div>
 </section>
 <script>
@@ -601,6 +803,44 @@ init();
   let room = null, uid = null, channel = null, timer = null;
   let live = false, entering = false, busy = false, generation = 0;
   let x = 50, y = 78;
+  // Shared decor is stored per member, independently of avatar checkpoints.
+  let sharedItems=[], decorSerial=0, decorBusy=false, decorLoaded=false;
+  const decorMessage=s=>el("jvSharedDecorStatus").textContent=s;
+  async function loadSharedDecor(){
+    if(!room||!uid||decorBusy)return;
+    const rid=room,g=generation,n=++decorSerial;
+    const {data,error}=await db.from("jv_shared_decor").select("owner_id,items").eq("room_id",rid);
+    if(g!==generation||rid!==room||n!==decorSerial)return;
+    if(error){decorLoaded=false;el("jvSharedDecor").hidden=true;el("jvSharedDecorUnavailable").textContent="Shared decorating not ready: "+error.message;return;}
+    decorLoaded=true;el("jvSharedDecorUnavailable").textContent="";el("jvSharedDecor").hidden=false;
+    const rows=(data||[]).flatMap(r=>Array.isArray(r.items)?r.items.slice(0,16).map(i=>({...i,owner_id:r.owner_id})):[]);
+    sharedItems=cleanItems(rows);sharedEditor.render();
+  }
+  const sharedEditor=makeEditor({
+    panel:el("jvSharedDecor"),stage:el("jvStage"),layer:el("jvSharedDecorLayer"),read:()=>sharedItems,
+    canEdit:i=>!!uid&&i.owner_id===uid,limit:16,message:decorMessage,
+    mutate:async(action,item)=>{
+      if(!room||!uid||!decorLoaded)throw new Error("Shared decorating is not connected.");
+      const rid=room,id=uid,g=generation;
+      decorBusy=true;decorSerial++;
+      try{
+        let mine=sharedItems.filter(i=>i.owner_id===id).map(({owner_id,...i})=>i);
+        if(action==="add"){if(mine.length>=16)throw new Error("Maximum 16 items per room member.");mine.push(item);}
+        else if(action==="remove")mine=mine.filter(i=>i.id!==item.id);
+        else mine=mine.map(i=>i.id===item.id?item:i);
+        mine=cleanItems(mine).map(({owner_id,...i})=>i);
+        const {error}=await db.from("jv_shared_decor").upsert({room_id:rid,owner_id:id,items:mine},{onConflict:"room_id,owner_id"});
+        if(error)throw error;
+        if(g!==generation||room!==rid)return;
+        sharedItems=sharedItems.filter(i=>i.owner_id!==id).concat(mine.map(i=>({...i,owner_id:id})));
+        sharedEditor.render();send("decor-changed",{sid});
+      }finally{decorBusy=false;}
+    }
+  });
+  function resetSharedDecor(){
+    decorSerial++;decorLoaded=false;sharedItems=[];el("jvSharedDecor").hidden=true;sharedEditor.reset();
+  }
+
 
   async function currentUser() {
     const {data, error} = await db.auth.getUser();
@@ -614,11 +854,42 @@ init();
     return {
       display_name: name.slice(0,60),
       avatar_style: ["🧑","👩","🧔"].includes(style) ? style : "🧑",
+      avatar_color:safeColor(el("avatarColor").value),
+      avatar_choice:style,
       photo: style === "photo" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatarPhoto) ? avatarPhoto : ""
     };
   }
 
   const bubbles = [];
+  const REACTIONS={"👋":"Wave","❤️":"Heart","😂":"Laugh","👍":"Like","👏":"Clap","💃":"Dance"};
+  const activeReactions=new Map();
+  let lastReact=0;
+  function removeReaction(key){const r=activeReactions.get(key);if(r){clearTimeout(r.timer);r.node.remove();activeReactions.delete(key);}}
+  function reactionBubble(key,emoji){
+    const a=actors.get(key);if(!a||!Object.hasOwn(REACTIONS,emoji))return;
+    removeReaction(key);const n=document.createElement("span");n.className="jvReactionBubble";n.textContent=emoji;n.title=REACTIONS[emoji];a.node.append(n);
+    activeReactions.set(key,{node:n,timer:setTimeout(()=>removeReaction(key),4000)});
+  }
+  function receiveReaction(p){
+    if(!room||!p||!Object.hasOwn(REACTIONS,p.emoji)||p.sid===sid||p.user_id===uid||typeof p.user_id!=="string")return;
+    if(p.target!=="group"&&p.target!==uid)return;
+    const key="user:"+p.user_id,a=actors.get(key);
+    if(a&&a.remoteUser===p.user_id)reactionBubble(key,p.emoji);
+  }
+  async function sendReaction(emoji){
+    if(!room||!live||!channel||!Object.hasOwn(REACTIONS,emoji)||Date.now()-lastReact<500)return;
+    const target=el("jvTarget").value,g=generation;
+    if(target!=="group"&&![...actors.values()].some(a=>a.remoteUser===target&&a.sessionId))return chatStatus("That person is not live. Choose another recipient.");
+    lastReact=Date.now();
+    try{const result=await channel.send({type:"broadcast",event:"room-react",payload:{sid,user_id:uid,emoji,target}});
+      if(g!==generation)return;
+      if(result!=="ok")return chatStatus("Reaction not sent. Try again.");
+      reactionBubble(sid,emoji);el("jvReactionMenu").hidden=true;el("jvReact").setAttribute("aria-expanded","false");
+    }catch(e){if(g===generation)chatStatus("Reaction not sent. Try again.");}
+  }
+  for(const [emoji,label] of Object.entries(REACTIONS)){const b=document.createElement("button");b.type="button";b.textContent=emoji;b.title=label;b.setAttribute("aria-label",label);b.onclick=()=>sendReaction(emoji);el("jvReactionMenu").append(b);}
+  el("jvReact").onclick=()=>{const menu=el("jvReactionMenu");menu.hidden=!menu.hidden;el("jvReact").setAttribute("aria-expanded",String(!menu.hidden));};
+
   const chatStatus = msg => el("jvChatStatus").textContent = msg;
   function refreshTargets() {
     const sel = el("jvTarget"), previous = sel.value;
@@ -627,7 +898,7 @@ init();
     sel.replaceChildren(group);
     const seen = new Set();
     for (const a of actors.values()) {
-      if (!a.remoteUser || a.remoteUser === uid || seen.has(a.remoteUser)) continue;
+      if (!a.remoteUser || a.remoteUser === uid || !a.sessionId || seen.has(a.remoteUser)) continue;
       seen.add(a.remoteUser);
       const opt = document.createElement("option");
       opt.value = a.remoteUser; opt.textContent = a.label.textContent + " (display only)";
@@ -646,6 +917,7 @@ init();
     for (const b of [...bubbles]) if (b.actorKey === actorKey) clearBubble(b);
     const node = document.createElement("div");
     node.style.cssText = "position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:white;color:#172033;border:1px solid #b8c5d3;border-radius:12px;padding:7px 10px;font:14px Arial;max-width:180px;width:max-content;overflow-wrap:anywhere;box-shadow:0 2px 6px #0003;pointer-events:none;";
+    node.className="jvSpeechBubble";
     node.textContent = (direct ? "To individual: " : "") + text;
     a.node.append(node);
     const b = {node,actorKey,timer:null}; bubbles.push(b);
@@ -657,14 +929,14 @@ init();
         typeof p.sid !== "string" || p.sid === sid ||
         typeof p.user_id !== "string" || p.user_id === uid) return;
     if (p.target !== "group" && p.target !== uid) return;
-    const a = actors.get(p.sid);
+    const key="user:"+p.user_id, a=actors.get(key);
     if (!a || a.remoteUser !== p.user_id) return;
-    showBubble(p.sid,p.text.slice(0,160),p.target !== "group");
+    showBubble(key,p.text.slice(0,160),p.target !== "group");
   }
   async function sendChat() {
     const input = el("jvMessage"), text = input.value.trim(), target = el("jvTarget").value;
     if (!room || !live || !text) return;
-    if (target !== "group" && ![...actors.values()].some(a => a.remoteUser === target)) {
+    if (target !== "group" && ![...actors.values()].some(a => a.remoteUser === target && a.sessionId)) {
       chatStatus("That player has left. Select another recipient."); refreshTargets(); return;
     }
     const g = generation;
@@ -689,6 +961,7 @@ init();
       const node = document.createElement("div");
       node.style.cssText = "position:absolute;transform:translate(-50%,-100%);text-align:center;pointer-events:none;transition:left .25s ease,top .25s ease;";
       const label = document.createElement("div");
+      label.className="jvActorLabel";
       label.style.cssText = "font-size:11px;background:white;color:#222;border-radius:12px;padding:3px 8px;";
       const body = document.createElement("div");
       body.style.cssText = "font-size:42px;line-height:1.2;";
@@ -698,22 +971,13 @@ init();
       actors.set(key, a);
     }
     a.node.style.left = clamp(px,5,95) + "%";
+    a.node.dataset.edge=px<22?"left":px>78?"right":"center";
     a.node.style.top = clamp(py,65,95) + "%";
     a.node.style.zIndex = String(Math.round(py));
     a.label.textContent = String(r.display_name || "Guest").slice(0,60)
       + (isSelf ? " (You)" : "");
-    const photo = typeof r.photo === "string" && r.photo.length < 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo) ? r.photo : "";
-    if (photo) {
-      if (!a.body.firstElementChild || a.body.firstElementChild.tagName !== "IMG") {
-        const img = document.createElement("img");
-        img.alt = "Avatar photo";
-        img.style.cssText = "width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid white;";
-        a.body.replaceChildren(img);
-      }
-      if (a.body.firstElementChild.getAttribute("src") !== photo) a.body.firstElementChild.src = photo;
-    } else {
-      a.body.textContent = ["🧑","👩","🧔"].includes(r.avatar_style) ? r.avatar_style : "🧑";
-    }
+    const choice=r.avatar_choice==="photo"&&validPhoto(r.photo)?"photo":(validPhoto(r.photo)?"photo":r.avatar_style);
+    paintCharacter(a.body,choice,r.photo,r.avatar_color);
     a.seen = Date.now();
   }
 
@@ -721,6 +985,7 @@ init();
     const a = actors.get(key);
     if (a) a.node.remove();
     actors.delete(key);
+    removeReaction(key);
     for (const b of [...bubbles]) if (b.actorKey === key) clearBubble(b);
     refreshTargets();
   }
@@ -742,31 +1007,32 @@ init();
     const g = generation, rid = room, id = uid;
     busy = true;
     try {
-      const {error: writeError} = await db.from("avatar_positions")
-        .upsert({room_id:rid, user_id:id, display_name:profile().display_name, avatar_style:profile().avatar_style, x, y,
-          updated_at:new Date().toISOString()}, {onConflict:"room_id,user_id"});
-      if (writeError) throw writeError;
-      const cutoff = new Date(Date.now()-30000).toISOString();
-      const {data,error} = await db.from("avatar_positions")
-        .select("user_id,display_name,avatar_style,x,y,updated_at")
-        .eq("room_id",rid).gte("updated_at",cutoff);
-      if (error) throw error;
+      const checkpoint={room_id:rid,user_id:id,display_name:profile().display_name,avatar_style:profile().avatar_style,x,y,updated_at:new Date().toISOString()};
+      const conflict={onConflict:"room_id,user_id"};
+      let write=await db.from("avatar_positions").upsert({...checkpoint,avatar_color:profile().avatar_color},conflict);
+      let supportsColor=true;
+      if(write.error&&(write.error.code==="PGRST204"||write.error.code==="42703")){supportsColor=false;write=await db.from("avatar_positions").upsert(checkpoint,conflict);}
+      if(write.error)throw write.error;
+      const cutoff=new Date(Date.now()-30000).toISOString();
+      const fields="user_id,display_name,avatar_style,x,y,updated_at"+(supportsColor?",avatar_color":"");
+      const {data,error}=await db.from("avatar_positions").select(fields).eq("room_id",rid).gte("updated_at",cutoff);
+      if(error)throw error;
       if (g !== generation) return;
       const present = new Set();
       for (const r of data || []) {
         if (r.user_id === id) continue;
-        const key = "db:" + r.user_id;
-        present.add(key);
-        // Prefer a live session over a database checkpoint.
-        const hasLive = [...actors.values()].some(a =>
-          a.remoteUser === r.user_id && Date.now()-a.seen < 15000);
-        if (!hasLive) draw(key,r);
+        const key="user:"+r.user_id; present.add(key);
+        const a=actors.get(key);
+        if(!a?.sessionId || Date.now()-a.seen>15000){
+          draw(key,r);const current=actors.get(key);
+          if(current){current.remoteUser=r.user_id;current.sessionId=null;}
+        }
       }
-      for (const [key,a] of actors) {
-        if (key === sid) continue;
-        if (key.startsWith("db:") ? !present.has(key) : Date.now()-a.seen > 20000)
-          removeActor(key);
+      for(const [key,a] of actors){
+        if(key===sid)continue;
+        if(a.sessionId?Date.now()-a.seen>20000:!present.has(key))removeActor(key);
       }
+      refreshTargets();
       status((live ? "Live connected" : "Database sync")
         + " • " + actors.size + " player(s)");
     } catch(e) {
@@ -794,11 +1060,14 @@ init();
     const rid = el("jvRoomSelect").value;
     if (!rid) { status("Load and select a room first."); return; }
     entering = true; el("jvEnter").disabled = true;
+    const entryGeneration=generation;
     try {
       const u = await currentUser();
+      if(user?.id!==u.id)throw new Error("Please sign in again.");
       const {data,error} = await db.auth.getSession();
       if (error || !data.session) throw new Error("Sign in again.");
       await db.realtime.setAuth(data.session.access_token);
+      if(user?.id!==u.id||generation!==entryGeneration)throw new Error("Room entry cancelled.");
       uid = u.id; room = rid; generation++;
       const g = generation;
       x = 35 + Math.random()*30; y = 78;
@@ -807,6 +1076,7 @@ init();
       el("jvRoomSelect").disabled = true;
       el("jvLeave").disabled = false;
       draw(sid,{...profile(),x,y},true);
+      resetSharedDecor(); loadSharedDecor().catch(e=>el("jvSharedDecorUnavailable").textContent=e.message);
       channel = db.channel("jv-room:" + rid, {
         config:{private:true,broadcast:{self:false}}
       });
@@ -825,16 +1095,21 @@ if (p.user_id === uid) {
   return;
 }
 
-const key = p.sid;
-removeActor("db:" + p.user_id);
+const key = "user:"+p.user_id, newLive=!actors.get(key)?.sessionId;
         draw(key,p);
-        const a = actors.get(key);
-        if (a) a.remoteUser = p.user_id;
+        const a=actors.get(key);
+        if(a){a.remoteUser=p.user_id;a.sessionId=p.sid;}
         refreshTargets();
-      }).on("broadcast",{event:"room-chat"},({payload:p}) => {
-        if (g === generation) receiveChat(p);
-      }).on("broadcast",{event:"leave"},({payload:p}) => {
-        if (g === generation && p?.sid && p.sid !== sid) removeActor(p.sid);
+        if(newLive&&live)move();
+      }).on("broadcast",{event:"room-chat"},({payload:p})=>{
+        if(g===generation)receiveChat(p);
+      }).on("broadcast",{event:"room-react"},({payload:p})=>{
+        if(g===generation)receiveReaction(p);
+      }).on("broadcast",{event:"decor-changed"},()=>{
+        if(g===generation)loadSharedDecor().catch(console.warn);
+      }).on("broadcast",{event:"leave"},({payload:p})=>{
+        if(g!==generation||!p?.sid||p.sid===sid)return;
+        for(const [k,a] of actors)if(a.sessionId===p.sid)removeActor(k);
       }).subscribe(state => {
         if (g !== generation) return;
         live = state === "SUBSCRIBED";
@@ -845,7 +1120,7 @@ removeActor("db:" + p.user_id);
       await sync();
       if (g === generation) timer = setInterval(() => {
         if (live) move();
-        sync();
+        sync();loadSharedDecor().catch(console.warn);
       },5000);
     } catch(e) {
       status("Room entry: " + e.message);
@@ -856,7 +1131,7 @@ removeActor("db:" + p.user_id);
   document.addEventListener("jvProfileChanged", () => {
     if (room) { draw(sid,{...profile(),x,y},true); if (live) move(); }
   });
-  ["name","style"].forEach(id => {
+  ["name","style","avatarColor"].forEach(id => {
     el(id).addEventListener("change", () => {
       if (!room) return;
       draw(sid,{...profile(),x,y},true);
@@ -867,7 +1142,7 @@ removeActor("db:" + p.user_id);
     if (room) { draw(sid,{...profile(),x,y},true); if (live) move(); }
   });
   el("jvStage").onclick = e => {
-    if (!room) return;
+    if (!room || sharedEditor.handle(e)) return;
     const r = el("jvStage").getBoundingClientRect();
     x = clamp(100*(e.clientX-r.left)/r.width,5,95);
     y = clamp(100*(e.clientY-r.top)/r.height,65,95);
@@ -875,28 +1150,23 @@ removeActor("db:" + p.user_id);
     if (live) move(); else sync();
   };
 
-  el("jvLeave").onclick = async () => {
-    if (!room) return;
-    const oldChannel = channel;
-    el("jvLeave").disabled = true;
-    await send("leave",{sid});
-    clearInterval(timer);
-    room = null; channel = null; live = false; generation++;
-    clearBubbles(); el("jvChat").hidden = true;
-    el("jvMessage").value = ""; chatStatus("Individual selection filters display only; do not send private information.");
-    el("jvStage").style.display = "none";
-    el("jvActors").replaceChildren(); actors.clear(); refreshTargets();
-    try {
-      if (oldChannel) await db.removeChannel(oldChannel);
-      // Keep the account checkpoint: another device may still be using it.
-      status("You left the room.");
-    } catch(e) { status("Exit: " + e.message); }
-    finally {
-      el("jvEnter").disabled = false;
-      el("jvLoad").disabled = false;
-      el("jvRoomSelect").disabled = false;
-    }
-  };
+  async function exitRoom(){
+    const oldChannel=channel,oldRoom=room;
+    generation++;
+    if(oldRoom&&oldChannel&&live)oldChannel.send({type:"broadcast",event:"leave",payload:{sid}}).catch(console.warn);
+    clearInterval(timer); room=null;channel=null;uid=null;live=false;timer=null;
+    clearBubbles();[...activeReactions.keys()].forEach(removeReaction);
+    resetSharedDecor();el("jvSharedDecorUnavailable").textContent="";
+    el("jvChat").hidden=true;el("jvReactionMenu").hidden=true;el("jvReact").setAttribute("aria-expanded","false");
+    el("jvMessage").value="";chatStatus("Individual selection filters display only; do not send private information.");
+    el("jvStage").style.display="none";el("jvActors").replaceChildren();actors.clear();refreshTargets();
+    el("jvEnter").disabled=false;el("jvLoad").disabled=false;el("jvRoomSelect").disabled=false;el("jvLeave").disabled=true;
+    if(oldRoom)status("You left the room.");
+    if(oldChannel)try{await db.removeChannel(oldChannel);}catch(e){console.warn(e);}
+  }
+  el("jvLeave").onclick=exitRoom;
+  document.addEventListener("jvExitRoom",exitRoom);
+  document.addEventListener("jvAccountChanged",()=>{if(!user||(uid&&user.id!==uid))exitRoom();});
 })();
 </script> 
 <script>
@@ -917,5 +1187,157 @@ const sync=()=>document.body.classList.toggle("jvSignedIn",auth.hidden);
 new MutationObserver(sync).observe(auth,{attributes:true,attributeFilter:["hidden"]});sync();
 })();
 </script>
+<section class="panel" id="jvFriends" hidden>
+  <div class="jvHeading"><div><h2>Friends</h2><p class="jvSub">Find people by their public username and connect.</p></div><button id="jvFriendsRefresh" type="button" class="secondary">Refresh</button></div>
+  <div class="jvFriendsGrid">
+    <div class="jvFriendPanel">
+      <h3>Your public profile</h3>
+      <p class="jvSub">Choose a unique username (3–20 lowercase letters, numbers or underscores). Only this username and your display name are published, never your sign-in email.</p>
+      <div class="jvFields">
+        <label>Username<input id="jvUsername" maxlength="20" placeholder="e.g. gopal_verse" autocomplete="off"></label>
+        <label>Display name<input id="jvDisplayName" maxlength="40" placeholder="Your virtual name"></label>
+      </div>
+      <div class="controls" style="justify-content:flex-start"><button id="jvSaveProfile" type="button">Publish / update profile</button></div>
+      <p id="jvProfileNote" class="jvSub">Create a public profile to be discoverable.</p>
+    </div>
+    <div class="jvFriendPanel">
+      <h3>Find a person</h3>
+      <div class="controls" style="justify-content:flex-start"><input id="jvSearch" maxlength="20" placeholder="Search username" aria-label="Search username"><button id="jvSearchBtn" type="button">Search</button></div>
+      <div id="jvSearchResults" class="jvList"></div>
+      <div id="jvProfileDetail" hidden></div>
+    </div>
+  </div>
+  <p id="jvFriendStatus" role="status"></p>
+  <div class="jvFriendsGrid">
+    <div class="jvFriendPanel"><h3>Incoming requests <span id="jvIncomingCount"></span></h3><div class="jvList" id="jvIncoming"></div></div>
+    <div class="jvFriendPanel"><h3>Sent requests</h3><div class="jvList" id="jvOutgoing"></div></div>
+  </div>
+  <h3>My connections <span id="jvFriendCount"></span></h3>
+  <div id="jvConnections" class="jvList"></div>
+</section>
+
+<script>
+(() => {
+ const el=id=>document.getElementById(id), note=s=>el("jvFriendStatus").textContent=s;
+ let activeId=null, own=null, requests=[], profiles=new Map(), serial=0, busy=false, lastQuery=0, profileDirty=false, searchSerial=0;
+ function current(id,g){return user?.id===id&&activeId===id&&g===serial;}
+ function empty(id,msg){const p=document.createElement("p");p.className="jvSub";p.textContent=msg;el(id).replaceChildren(p);}
+ function label(p){return p?.display_name||p?.username||"JeevanVerse member";}
+ function btn(text,fn,secondary=false){const b=document.createElement("button");b.type="button";b.textContent=text;if(secondary)b.className="secondary";b.onclick=fn;return b;}
+ function person(p,actions=[],sub=""){
+  const div=document.createElement("div");div.className="jvPerson";
+  const avatar=document.createElement("span");avatar.className="jvInitial";avatar.textContent=label(p).slice(0,1).toUpperCase();
+  const name=document.createElement("div");name.className="identity";
+  const bold=document.createElement("strong");bold.textContent=label(p);const small=document.createElement("small");small.textContent=(p?.username?"@"+p.username:"Profile unavailable")+(sub?" · "+sub:"");name.append(bold,small);
+  const a=document.createElement("div");a.className="actions";a.append(...actions);div.append(avatar,name,a);return div;
+ }
+ function reset(){
+  activeId=null;own=null;requests=[];profiles.clear();serial++;searchSerial++;profileDirty=false;busy=false;
+  ["jvUsername","jvDisplayName","jvSearch"].forEach(i=>el(i).value="");
+  ["jvSearchResults","jvIncoming","jvOutgoing","jvConnections","jvProfileDetail"].forEach(i=>el(i).replaceChildren());
+  el("jvProfileDetail").hidden=true;el("jvIncomingCount").textContent="";el("jvFriendCount").textContent="";
+  el("jvProfileNote").textContent="Create a public profile to be discoverable.";note("");
+ }
+ function relation(target){
+  const rows=requests.filter(r=>r.sender_id===target||r.recipient_id===target);
+  return rows.find(r=>r.status==="accepted")||rows.find(r=>r.status==="pending")||null;
+ }
+ function openProfile(p){
+  if(!user||!p)return;
+  const box=el("jvProfileDetail");box.hidden=false;box.replaceChildren();
+  const title=document.createElement("h3");title.textContent="Public profile";box.append(title);
+  const r=relation(p.user_id);const actions=[];
+  if(p.user_id===user.id){actions.push(btn("Close",()=>box.hidden=true,true));}
+  else if(r?.status==="accepted"){const t=document.createElement("span");t.textContent="Connected";actions.push(t);}
+  else if(r?.status==="pending"){
+   if(r.recipient_id===user.id){actions.push(btn("Accept",()=>respond(r.id,"accepted")),btn("Decline",()=>respond(r.id,"declined"),true));}
+   else{const t=document.createElement("span");t.textContent="Request sent";actions.push(t);}
+  }else{const send=btn("Connect",()=>sendRequest(p.user_id));send.disabled=!own;actions.push(send);}
+  actions.push(btn("Close",()=>box.hidden=true,true));box.append(person(p,actions));
+  box.dataset.user=p.user_id;
+ }
+ function renderLists(){
+  if(!activeId)return;
+  const me=activeId, incoming=requests.filter(r=>r.recipient_id===me&&r.status==="pending"), outgoing=requests.filter(r=>r.sender_id===me&&r.status==="pending");
+  el("jvIncomingCount").textContent="("+incoming.length+")";
+  if(incoming.length)el("jvIncoming").replaceChildren(...incoming.map(r=>person(profiles.get(r.sender_id),[btn("Accept",()=>respond(r.id,"accepted")),btn("Decline",()=>respond(r.id,"declined"),true)])));
+  else empty("jvIncoming","No incoming requests.");
+  if(outgoing.length)el("jvOutgoing").replaceChildren(...outgoing.map(r=>person(profiles.get(r.recipient_id),[],"Pending")));
+  else empty("jvOutgoing","No pending sent requests.");
+  const ids=[...new Set(requests.filter(r=>r.status==="accepted").map(r=>r.sender_id===me?r.recipient_id:r.sender_id))];
+  el("jvFriendCount").textContent="("+ids.length+")";
+  if(ids.length)el("jvConnections").replaceChildren(...ids.map(id=>person(profiles.get(id),profiles.has(id)?[btn("View profile",()=>openProfile(profiles.get(id)),true)]:[])));
+  else empty("jvConnections","No connections yet. Find a friend by username.");
+  if(!el("jvProfileDetail").hidden){const p=profiles.get(el("jvProfileDetail").dataset.user);if(p)openProfile(p);}
+ }
+ async function refresh(quiet=false){
+  const id=user?.id;if(!id)return;
+  if(activeId!==id){reset();activeId=id;}const g=++serial;
+  try{
+   const [a,b]=await Promise.all([
+    db.from("profiles").select("user_id,username,display_name").eq("user_id",id).maybeSingle(),
+    db.from("friend_requests").select("id,sender_id,recipient_id,status,created_at").or("sender_id.eq."+id+",recipient_id.eq."+id).order("created_at",{ascending:false})
+   ]);
+   if(!current(id,g))return;
+   if(a.error)throw a.error;if(b.error)throw b.error;
+   own=a.data||null;requests=b.data||[];
+   if(own){profiles.set(id,own);if(!profileDirty){el("jvUsername").value=own.username;el("jvDisplayName").value=own.display_name;}el("jvProfileNote").textContent="Published as @"+own.username;}
+   else{if(!profileDirty&&!el("jvDisplayName").value)el("jvDisplayName").value=el("name").value.trim();el("jvProfileNote").textContent="Create a profile to send requests and appear in search.";}
+   const ids=[...new Set(requests.flatMap(r=>[r.sender_id,r.recipient_id]))].filter(v=>v!==id);
+   if(ids.length){const q=await db.from("profiles").select("user_id,username,display_name").in("user_id",ids);if(!current(id,g))return;if(q.error)throw q.error;for(const p of q.data||[])profiles.set(p.user_id,p);}
+   renderLists();lastQuery=Date.now();if(!quiet)note("");
+  }catch(e){if(current(id,g))note("Friends unavailable: "+e.message);}
+ }
+ ["jvUsername","jvDisplayName"].forEach(id=>el(id).addEventListener("input",()=>profileDirty=true));
+ async function saveProfile(){
+  const id=user?.id;if(!id||busy)return;
+  const username=el("jvUsername").value.trim().toLowerCase(), display_name=el("jvDisplayName").value.trim()||el("name").value.trim()||username;
+  if(!/^[a-z0-9_]{3,20}$/.test(username))return note("Use 3–20 letters, numbers or underscores.");
+  if(display_name.includes("@")||display_name.length>40)return note("Use a display name, not an email address (max 40 characters).");
+  busy=true;el("jvSaveProfile").disabled=true;
+  try{
+   const {error}=await db.from("profiles").upsert({user_id:id,username,display_name,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+   if(error)throw error;if(user?.id!==id)return;
+   profileDirty=false;await refresh(true);if(user?.id===id)note("Public profile published.");
+  }catch(e){if(user?.id===id)note(e.code==="23505"?"That username is taken. Choose another.":"Profile not saved: "+e.message);}
+  finally{busy=false;el("jvSaveProfile").disabled=false;}
+ }
+ async function search(){
+  const id=user?.id,q=el("jvSearch").value.trim().toLowerCase(),g=++searchSerial;
+  el("jvProfileDetail").hidden=true;
+  if(!id||!/^[a-z0-9_]{2,20}$/.test(q))return note("Enter at least 2 username characters (letters, numbers or underscore).");
+  el("jvSearchBtn").disabled=true;note("Searching…");
+  try{
+   // Exact prefix search. Escape '_' which is otherwise a LIKE wildcard.
+   const pattern=q.replace(/_/g,"\\_")+"%";
+   const {data,error}=await db.from("profiles").select("user_id,username,display_name").ilike("username",pattern).neq("user_id",id).order("username").limit(20);
+   if(user?.id!==id||g!==searchSerial)return;if(error)throw error;
+   for(const p of data||[])profiles.set(p.user_id,p);
+   if(data?.length)el("jvSearchResults").replaceChildren(...data.map(p=>person(p,[btn("View profile",()=>openProfile(p),true)])));
+   else empty("jvSearchResults","No matching usernames.");
+   note("");
+  }catch(e){if(user?.id===id&&g===searchSerial)note("Search failed: "+e.message);}
+  finally{el("jvSearchBtn").disabled=false;}
+ }
+ async function action(rpc,args,success){
+  const id=user?.id;if(!id||busy)return;
+  if(!own)return note("Publish your own public profile first.");
+  busy=true;note("Working…");
+  try{const {error}=await db.rpc(rpc,args);if(error)throw error;if(user?.id!==id)return;await refresh(true);if(user?.id===id)note(success);}
+  catch(e){if(user?.id===id)note(e.message);}
+  finally{busy=false;}
+ }
+ function sendRequest(target){return action("send_friend_request",{target_user:target},"Connection request sent.");}
+ function respond(id,decision){return action("respond_friend_request",{request_id:id,decision},decision==="accepted"?"Connection accepted.":"Request declined.");}
+ el("jvSaveProfile").onclick=saveProfile;el("jvSearchBtn").onclick=search;el("jvFriendsRefresh").onclick=()=>refresh();
+ el("jvSearch").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+ document.addEventListener("jvAccountChanged",()=>{if(!user)reset();else if(activeId!==user.id){reset();activeId=user.id;}});
+ document.addEventListener("jvViewChanged",()=>{if(user&&document.body.dataset.jvView==="friends")refresh();});
+ setInterval(()=>{if(user&&document.body.dataset.jvView==="friends"&&!busy&&Date.now()-lastQuery>7000)refresh(true);},8000);
+})();
+
+</script>
+</main>
+<script>init();</script>
 </body>
 </html>
