@@ -109,6 +109,59 @@ body[data-jv-view=space] #sharedRooms,body[data-jv-view=space] #jvMulti,body[dat
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
 </style>
+<style>
+/* Marketplace: photo-driven catalogue and in-room assets */
+#jvNav button[data-view=shop]{background:#263951;color:#ffe3a4}
+#jvNav button[data-view=shop][aria-pressed=true]{background:#ffc875;color:#21304a}
+body[data-jv-view=space] #jvMarket,body[data-jv-view=world] #jvMarket,body[data-jv-view=friends] #jvMarket,body[data-jv-view=shop] #personalRoom,body[data-jv-view=shop] #sharedRooms,body[data-jv-view=shop] #jvMulti,body[data-jv-view=shop] #jvFriends{display:none!important}
+#jvMarket{max-width:none}
+.jvMarketBanner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:clamp(18px,3vw,34px);border:1px solid #58637b;border-radius:20px;background:linear-gradient(125deg,#293d55,#192a43 60%,#6c573c);margin-bottom:16px}
+.jvMarketBanner h2{font-size:clamp(26px,4vw,40px);margin:0 0 7px;color:#fbf4e9}.jvMarketBanner p{max-width:620px;color:#dce3e8;margin:6px 0;font-size:14px}
+.jvWalletBox{min-width:200px;display:flex;flex-direction:column;gap:4px;border:1px solid #d3ad725e;background:#17233a9e;border-radius:14px;padding:13px 16px}
+.jvWalletBox span{font-size:12px;color:#f1d29c}
+.jvWalletBox strong{color:#ffe6b6;font-size:clamp(26px,4vw,35px);font-variant-numeric:tabular-nums;line-height:1.2}
+.jvWalletBox small{color:#c9d3dd;font-size:11px}
+.jvMarketControls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.jvMarketTabs{display:flex;gap:6px;flex-wrap:wrap}.jvMarketTabs button{background:#31445e;color:#dce7f4;border:1px solid #506580;min-height:40px;font-size:14px}
+.jvMarketTabs button[aria-pressed=true]{background:#f7d7a1;color:#24334a;border-color:#f7d7a1}
+.jvMarketFilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.jvMarketFilters input{flex:1 1 190px;min-width:0}.jvMarketFilters select{flex:0 1 160px}
+#jvMarketStatus{padding:0 1px;color:#d6e8f8;font-size:13px;min-height:20px;overflow-wrap:anywhere}
+.jvProductGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.jvProductCard{min-width:0;border:1px solid #475975;background:#131f34;border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
+.jvProductPhoto{position:relative;display:grid;place-items:center;aspect-ratio:1.05;background:radial-gradient(ellipse at center,#fdf7ed,#e4d7c0);overflow:hidden;padding:2px}
+.jvProductPhoto .jvSprite{width:98%;aspect-ratio:1;pointer-events:none}
+.jvProductTag{position:absolute;top:10px;left:10px;border-radius:20px;padding:5px 9px;background:#1d3548ef;color:white;font-size:11px;font-weight:700}
+.jvProductInfo{display:flex;flex-direction:column;gap:6px;padding:12px;flex:1}
+.jvProductInfo h3{margin:0;font-size:16px;line-height:1.2;color:#f5f5fa;letter-spacing:-.015em}
+.jvProductInfo p{margin:0;font-size:12px;line-height:1.4;color:#b4c3d8}
+.jvProductPrice{font-size:15px;font-weight:800;color:#ffdfab;margin-top:auto;padding-top:6px}
+.jvProductActions{display:flex;gap:6px;flex-wrap:wrap}.jvProductActions button{flex:1 1 auto;min-height:39px;font-size:12px;padding:7px 9px}
+.jvProductActions .jvBuy{color:#202937;background:#ffc875}
+.jvProductActions button[disabled]{opacity:.55}
+.jvLedger{display:grid;gap:7px;max-width:800px}
+.jvLedgerRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid #425275;background:#112038}
+.jvLedgerRow small{display:block;font-size:12px;color:#aabbd4;margin-top:3px}
+.jvLedgerRow strong{font-variant-numeric:tabular-nums;color:#ffe0ae}
+.jvLedgerRow strong.plus{color:#6ee7b0}
+.jvEmptyMarket{color:#b7c7d9;padding:25px 0;text-align:center}
+.jvSprite{display:block;background-image:url("jeevanverse-furniture-atlas.png");background-size:400% 400%;background-repeat:no-repeat;background-position:var(--sx,0%) var(--sy,0%);aspect-ratio:1}
+.jvDecorLayer .jvProp[data-kind]{width:min(var(--prop-size,120px),32vw)!important;height:auto!important;aspect-ratio:1;min-height:0;filter:none;padding:0;background:transparent}
+.jvDecorLayer .jvProp[data-kind] .jvPropArt{display:block;width:100%!important;height:100%!important;position:static!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-image:url("jeevanverse-furniture-atlas.png")!important;background-color:transparent!important;background-size:400% 400%!important;background-repeat:no-repeat!important;background-position:var(--sx,0%) var(--sy,0%)!important}
+.jvDecorLayer .jvProp[data-kind] .jvPropArt:before,.jvDecorLayer .jvProp[data-kind] .jvPropArt:after{display:none!important;content:none!important}
+.jvDecorLayer .jvProp.selected{background:#ffffff22;outline:2px dashed #fff}
+.jvEditor [data-shop-link]{background:#f3cf96;color:#24334a}.jvEditor [data-tools] label{max-width:100%}
+.jvEditor [data-tools] select{max-width:min(100%,260px)}
+#room,#jvStage{background-size:cover;background-repeat:no-repeat;background-position:center;min-height:340px}
+#room:before,#jvStage:before,#room:after,#jvStage:after{display:none}
+#room .window,#jvStage .window{display:none}
+#jvStage{background-image:linear-gradient(#eee1ca24 0 55%,#b5815924 55%),url("jeevanverse-room-backdrop.png")!important;background-size:cover!important;background-position:center!important}
+.jvMarketConfirm{padding:16px;margin:14px 0;background:#243b58;border:1px solid #b5a17a;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jvMarketConfirm h3{margin:0}.jvMarketConfirm p{margin:5px 0;font-size:13px;color:#ccd6e5}.jvMarketConfirm button{min-height:40px}
+@media(max-width:960px){.jvProductGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.jvProductGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jvProductInfo{padding:9px}.jvProductInfo h3{font-size:14px}.jvMarketBanner{padding:16px}.jvWalletBox{width:100%}.jvMarketTabs button{font-size:12px;padding:8px 10px}.jvMarketFilters input,.jvMarketFilters select{min-width:0;flex:1 1 auto}.jvProductActions button{padding:7px 6px}.jvProductInfo p{font-size:12px}.jvProductPhoto{aspect-ratio:1.05}.jvProductTag{font-size:10px;top:6px;left:6px}#jvNav button{font-size:11px;padding:9px 2px;white-space:normal}}
+
+</style>
 </head>
 <body data-jv-view="space">
 <main>
@@ -176,9 +229,10 @@ body[data-jv-view=space] #sharedRooms,body[data-jv-view=space] #jvMulti,body[dat
 </div>
 </section>
 <nav id="jvNav" aria-label="Main navigation" hidden>
-<button type="button" data-view="space" aria-pressed="true">🏡 My Space</button>
-<button type="button" data-view="world" aria-pressed="false">🌐 World</button>
-<button type="button" data-view="friends" aria-pressed="false">👥 Friends</button>
+<button type="button" data-view="space" aria-pressed="true">My Space</button>
+<button type="button" data-view="world" aria-pressed="false">World</button>
+<button type="button" data-view="friends" aria-pressed="false">Friends</button>
+<button type="button" data-view="shop" aria-pressed="false">Home Store</button>
 </nav>
 <div id="personalRoom" hidden>
 <div class="jvHeading"><div><h2>My Space</h2><p class="jvSub">Create your avatar and design your room.</p></div><button type="button" id="save" class="secondary">Save now</button></div>
@@ -201,9 +255,9 @@ body[data-jv-view=space] #sharedRooms,body[data-jv-view=space] #jvMulti,body[dat
  </div>
 </div>
 <div class="jvEditor" id="jvPersonalDecor">
- <button type="button" data-edit>Decorate</button>
+ <button type="button" data-edit>Decorate</button> <button type="button" data-shop-link>Browse furniture store</button>
  <div data-tools hidden>
-  <div class="controls"><label>Free furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
+  <div class="controls"><label>Available furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
  </div>
  <p id="jvPersonalDecorStatus" role="status" class="jvSub"></p></div>
 <div id="room" aria-label="Your personal room">
@@ -251,12 +305,149 @@ function paintCharacter(container,style,photo,color){
   container.replaceChildren(icon);container.style.filter="none";
  }
 }
-// Free starter catalogue; future inventory can reference these stable item IDs.
+// Stable shop catalogue IDs: the first nine existed before the marketplace.
+// Prices shown here are seed defaults, never trusted for coin deduction.
 const JV_CATALOG = {
- sofa:{name:"Sofa",icon:""}, rug:{name:"Rug",icon:""}, plant:{name:"Plant",icon:"🪴"},
- table:{name:"Coffee table",icon:""}, lamp:{name:"Floor lamp",icon:""}, bookshelf:{name:"Bookshelf",icon:"📚"},
- art:{name:"Wall art",icon:"🖼️"}, flower:{name:"Flowers",icon:"💐"}, chair:{name:"Chair",icon:"🪑"}
+ "sofa": {
+  "name": "Blue linen sofa",
+  "category": "Living room",
+  "price": 0,
+  "size": 170,
+  "description": "A relaxed two-seat sofa with ivory cushions.",
+  "cell": 0
+ },
+ "rug": {
+  "name": "Woven terracotta rug",
+  "category": "Decor",
+  "price": 0,
+  "size": 158,
+  "description": "Warm, natural woven texture for your floor.",
+  "cell": 1
+ },
+ "plant": {
+  "name": "Ceramic potted plant",
+  "category": "Decor",
+  "price": 0,
+  "size": 107,
+  "description": "Lush green foliage in a stoneware planter.",
+  "cell": 2
+ },
+ "table": {
+  "name": "Oak coffee table",
+  "category": "Living room",
+  "price": 0,
+  "size": 128,
+  "description": "A simple round table in natural oak.",
+  "cell": 3
+ },
+ "lamp": {
+  "name": "Studio floor lamp",
+  "category": "Decor",
+  "price": 0,
+  "size": 125,
+  "description": "Soft ivory lampshade and a slim brass stand.",
+  "cell": 4
+ },
+ "bookshelf": {
+  "name": "Oak bookshelf",
+  "category": "Living room",
+  "price": 0,
+  "size": 139,
+  "description": "An open wooden shelf with books and greenery.",
+  "cell": 5
+ },
+ "art": {
+  "name": "Abstract wall art",
+  "category": "Decor",
+  "price": 0,
+  "size": 116,
+  "description": "A framed abstract print in warm neutral tones.",
+  "cell": 6
+ },
+ "flower": {
+  "name": "Fresh flower vase",
+  "category": "Decor",
+  "price": 0,
+  "size": 90,
+  "description": "A colorful bouquet in a cream ceramic vase.",
+  "cell": 7
+ },
+ "chair": {
+  "name": "Classic oak chair",
+  "category": "Living room",
+  "price": 0,
+  "size": 105,
+  "description": "Traditional spindle-back dining chair.",
+  "cell": 8
+ },
+ "velvet_sofa": {
+  "name": "Emerald velvet sofa",
+  "category": "Living room",
+  "price": 300,
+  "size": 184,
+  "description": "A plush tufted three-seater in deep emerald.",
+  "cell": 9
+ },
+ "cloud_bed": {
+  "name": "Cloud upholstered bed",
+  "category": "Bedroom",
+  "price": 420,
+  "size": 190,
+  "description": "A luxury upholstered bed with layered linen.",
+  "cell": 10
+ },
+ "media_console": {
+  "name": "Walnut media console",
+  "category": "Living room",
+  "price": 230,
+  "size": 165,
+  "description": "Low retro-inspired console with warm walnut grain.",
+  "cell": 11
+ },
+ "dining_set": {
+  "name": "Walnut dining set",
+  "category": "Dining room",
+  "price": 350,
+  "size": 178,
+  "description": "A beautifully styled table and pair of chairs.",
+  "cell": 12
+ },
+ "dresser": {
+  "name": "Modern oak dresser",
+  "category": "Bedroom",
+  "price": 260,
+  "size": 140,
+  "description": "Four drawers with pale fronts and an oak frame.",
+  "cell": 13
+ },
+ "designer_palm": {
+  "name": "Designer tropical palm",
+  "category": "Decor",
+  "price": 120,
+  "size": 144,
+  "description": "A tall tropical palm in a matte black planter.",
+  "cell": 14
+ },
+ "reading_chair": {
+  "name": "Linen reading armchair",
+  "category": "Living room",
+  "price": 180,
+  "size": 130,
+  "description": "A soft cream upholstered armchair for a reading nook.",
+  "cell": 15
+ }
 };
+const JV_MARKET={owner:null,ready:false,balance:null,owned:new Set(),products:new Map(),history:[]};
+function paintSprite(element,sku){
+ const item=JV_CATALOG[sku];if(!item)return;
+ element.style.setProperty("--sx",(item.cell%4)*100/3+"%");
+ element.style.setProperty("--sy",Math.floor(item.cell/4)*100/3+"%");
+}
+function marketCanPlace(sku){
+ const item=JV_CATALOG[sku];if(!item)return false;
+ const price=JV_MARKET.products.get(sku)?.price??item.price;
+ return price===0||(JV_MARKET.ready&&!!user&&JV_MARKET.owner===user.id&&JV_MARKET.owned.has(sku));
+}
 const JV_UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const bound=(v,a,b)=>Math.max(a,Math.min(b,v));
 function cleanItems(items){
@@ -281,7 +472,18 @@ function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
  let editing=false,mode="",selected=null,busy=false;
  const find=()=>read().find(i=>i.id===selected && canEdit(i));
  const picker=panel.querySelector("select");
- Object.entries(JV_CATALOG).forEach(([key,v])=>{const o=document.createElement("option");o.value=key;o.textContent=v.name;picker.append(o);});
+ function refreshPicker(){
+  const prev=picker.value;picker.replaceChildren();
+  for(const [key,v] of Object.entries(JV_CATALOG)){
+   if(!marketCanPlace(key))continue;
+   const o=document.createElement("option");o.value=key;o.textContent=v.name+(v.price>0?" · owned":"");picker.append(o);
+  }
+  if([...picker.options].some(o=>o.value===prev))picker.value=prev;
+  if(mode==="add"&&!marketCanPlace(picker.value))mode="";
+ }
+ refreshPicker();
+ document.addEventListener("jvOwnershipChanged",()=>{refreshPicker();render();});
+ panel.querySelector("[data-shop-link]").onclick=()=>setView("shop");
  function setMessage(s){message(s);}
  function render(){
   if(!find())selected=null;
@@ -293,7 +495,8 @@ function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
    n.style.left=item.x+"%";n.style.top=item.y+"%";n.style.setProperty("--rotation",item.rotation+"deg");
    n.title=JV_CATALOG[item.kind].name+(canEdit(item)?"":" (another member's item)");
    n.setAttribute("aria-label",n.title);n.tabIndex=editing&&canEdit(item)?0:-1;
-   const art=document.createElement("span");art.className="jvPropArt";art.textContent=JV_CATALOG[item.kind].icon; n.append(art);
+   const art=document.createElement("span");art.className="jvPropArt jvSprite";paintSprite(art,item.kind);
+   n.style.setProperty("--prop-size",JV_CATALOG[item.kind].size+"px");n.append(art);
    n.addEventListener("click",e=>{
     if(!editing||!canEdit(item)||mode)return;
     e.stopPropagation();selected=item.id;mode="";
@@ -303,7 +506,7 @@ function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
   panel.querySelector("[data-edit]").textContent=editing?"Done decorating":"Decorate";
   panel.querySelector("[data-tools]").hidden=!editing;
   for(const n of panel.querySelectorAll("[data-selection]"))n.disabled=!find()||busy;
-  panel.querySelector("[data-add]").disabled=busy;
+  panel.querySelector("[data-add]").disabled=busy||!marketCanPlace(picker.value);
  }
  async function change(action,item){
   if(busy)return;
@@ -312,8 +515,13 @@ function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
   catch(e){setMessage("Could not save: "+(e.message||e));}
   finally{busy=false;render();}
  }
- panel.querySelector("[data-edit]").onclick=()=>{editing=!editing;selected=null;mode="";setMessage(editing?"Choose a free item, add it, then tap the room.":"Tap the room to move your avatar.");render();};
- panel.querySelector("[data-add]").onclick=()=>{if(read().filter(canEdit).length>=limit)return setMessage("Item limit reached. Remove an item first.");mode="add";selected=null;setMessage("Tap a spot to place "+JV_CATALOG[picker.value].name+".");render();};
+ panel.querySelector("[data-edit]").onclick=()=>{editing=!editing;selected=null;mode="";setMessage(editing?"Choose a free or owned item, add it, then tap the room.":"Tap the room to move your avatar.");render();};
+ function openFor(kind){
+  if(!marketCanPlace(kind)){setMessage("Unlock that furniture style in the store first.");return false;}
+  if(read().filter(canEdit).length>=limit){setMessage("Item limit reached. Remove an item first.");return false;}
+  editing=true;mode="add";selected=null;refreshPicker();picker.value=kind;setMessage("Tap a spot to place "+JV_CATALOG[kind].name+".");render();return true;
+ }
+ panel.querySelector("[data-add]").onclick=()=>openFor(picker.value);
  panel.querySelector("[data-move]").onclick=()=>{if(find()){mode="move";setMessage("Tap the new position.");}};
  panel.querySelector("[data-rotate]").onclick=()=>{const i=find();if(i)change("update",{...i,rotation:(i.rotation+45)%360});};
  panel.querySelector("[data-remove]").onclick=()=>{const i=find();if(i)change("remove",i);};
@@ -323,11 +531,14 @@ function makeEditor({panel,stage,layer,read,mutate,canEdit,limit,message}){
   if(busy)return true;
   if(!mode){setMessage("Choose Add or select one of your items.");return true;}
   const r=stage.getBoundingClientRect(),x=bound(Math.round(100*(e.clientX-r.left)/r.width*10)/10,8,92),y=bound(Math.round(100*(e.clientY-r.top)/r.height*10)/10,10,90);
-  if(mode==="add"){if(read().filter(canEdit).length<limit)change("add",{id:crypto.randomUUID(),kind:picker.value,x,y,rotation:0});}
+  if(mode==="add"){
+   if(!marketCanPlace(picker.value)){mode="";setMessage("Unlock this style in the store first.");render();return true;}
+   if(read().filter(canEdit).length<limit)change("add",{id:crypto.randomUUID(),kind:picker.value,x,y,rotation:0});
+  }
   else if(mode==="move" && find())change("update",{...find(),x,y});
   return true;
  }
- return {render,handle,isEditing:()=>editing,reset(){editing=false;mode="";selected=null;setMessage("");render();}};
+ return {render,handle,openFor,isEditing:()=>editing,reset(){editing=false;mode="";selected=null;setMessage("");render();}};
 }
 
 let user = null;
@@ -351,14 +562,16 @@ function update(){
  renderPhoto();
  $("tag").textContent=$("name").value.trim()||"Guest";
  const [wall,floor]=colors[$("theme").value]||colors.warm;
- room.style.background=`linear-gradient(${wall} 0 55%,${floor} 55%)`;
+ room.style.backgroundColor=wall;
+ room.style.backgroundImage=`linear-gradient(${wall}38 0 55%,${floor}38 55%),url("jeevanverse-room-backdrop.png")`;
+ room.style.backgroundSize="cover";
 }
 const personalEditor=makeEditor({
  panel:$("jvPersonalDecor"),stage:room,layer:$("jvPersonalDecorLayer"),read:()=>personalItems,
  canEdit:()=>!!user,limit:24,message:s=>$("jvPersonalDecorStatus").textContent=s,
  mutate:async(action,item)=>{
   if(!user||!roomLoaded)throw new Error("Wait for My Space to load.");
-  if(action==="add")personalItems.push(item);
+  if(action==="add"){if(!marketCanPlace(item.kind))throw new Error("This furniture style is not unlocked.");personalItems.push(item);}
   else if(action==="remove")personalItems=personalItems.filter(i=>i.id!==item.id);
   else personalItems=personalItems.map(i=>i.id===item.id?item:i);
   scheduleRoomSave();
@@ -400,7 +613,7 @@ async function loadRoom(){
  $("loginError").textContent = "";
 }));
 function setView(view){
- if(!["space","world","friends"].includes(view))view="space";
+ if(!["space","world","friends","shop"].includes(view))view="space";
  document.body.dataset.jvView=view;
  $("jvNav").querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
  document.dispatchEvent(new Event("jvViewChanged"));
@@ -415,7 +628,7 @@ function showUser(session){
  }
  user=next;
  setTimeout(()=>connectPersonal(session),0);
- ["personalRoom","sharedRooms","jvMulti","jvFriends","jvNav"].forEach(id=>$(id).hidden=!user);
+ ["personalRoom","sharedRooms","jvMulti","jvFriends","jvMarket","jvNav"].forEach(id=>$(id).hidden=!user);
  $("loginError").textContent="";
  $("auth").hidden=!!user||recoveryMode;$("account").hidden=!user;
  $("jvLanding").hidden=!!user||recoveryMode;
@@ -607,7 +820,7 @@ db.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     recoveryMode=true;
     setTimeout(()=>showUser(null),0);
-    $("jvLanding").hidden=true;$("jvNav").hidden=true;$("jvFriends").hidden=true;
+    $("jvLanding").hidden=true;$("jvNav").hidden=true;$("jvFriends").hidden=true;$("jvMarket").hidden=true;
     $("personalRoom").hidden = true;
     $("sharedRooms").hidden = true;
     $("jvMulti").hidden = true;
@@ -782,9 +995,9 @@ $("resetSubmit").onclick = async () => {
     <p id="jvChatStatus" role="status">Individual selection filters display only; other room members may inspect messages. Do not send private information.</p>
   </div>
   <div class="jvEditor" id="jvSharedDecor" hidden>
- <button type="button" data-edit>Decorate</button>
+ <button type="button" data-edit>Decorate</button> <button type="button" data-shop-link>Browse furniture store</button>
  <div data-tools hidden>
-  <div class="controls"><label>Free furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
+  <div class="controls"><label>Available furniture <select aria-label="Furniture catalogue"></select></label><button type="button" data-add>Add</button><button type="button" data-move data-selection>Move</button><button type="button" data-rotate data-selection>Rotate</button><button type="button" data-remove data-selection>Remove</button><button type="button" data-cancel>Cancel selection</button></div>
  </div>
  <p id="jvSharedDecorStatus" role="status" class="jvSub"></p></div>
   <p id="jvSharedDecorUnavailable" role="status" class="jvSub"></p>
@@ -825,7 +1038,7 @@ $("resetSubmit").onclick = async () => {
       decorBusy=true;decorSerial++;
       try{
         let mine=sharedItems.filter(i=>i.owner_id===id).map(({owner_id,...i})=>i);
-        if(action==="add"){if(mine.length>=16)throw new Error("Maximum 16 items per room member.");mine.push(item);}
+        if(action==="add"){if(!marketCanPlace(item.kind))throw new Error("This furniture style is not unlocked.");if(mine.length>=16)throw new Error("Maximum 16 items per room member.");mine.push(item);}
         else if(action==="remove")mine=mine.filter(i=>i.id!==item.id);
         else mine=mine.map(i=>i.id===item.id?item:i);
         mine=cleanItems(mine).map(({owner_id,...i})=>i);
@@ -836,6 +1049,10 @@ $("resetSubmit").onclick = async () => {
         sharedEditor.render();send("decor-changed",{sid});
       }finally{decorBusy=false;}
     }
+  });
+  document.addEventListener("jvPlaceShared",e=>{
+    if(!room||!decorLoaded){status("Enter a shared room first. Then choose your owned style in Decorate.");return;}
+    if(sharedEditor.openFor(e.detail?.sku))el("jvStage").scrollIntoView({behavior:"smooth",block:"center"});
   });
   function resetSharedDecor(){
     decorSerial++;decorLoaded=false;sharedItems=[];el("jvSharedDecor").hidden=true;sharedEditor.reset();
@@ -1334,6 +1551,167 @@ new MutationObserver(sync).observe(auth,{attributes:true,attributeFilter:["hidde
  document.addEventListener("jvAccountChanged",()=>{if(!user)reset();else if(activeId!==user.id){reset();activeId=user.id;}});
  document.addEventListener("jvViewChanged",()=>{if(user&&document.body.dataset.jvView==="friends")refresh();});
  setInterval(()=>{if(user&&document.body.dataset.jvView==="friends"&&!busy&&Date.now()-lastQuery>7000)refresh(true);},8000);
+})();
+
+</script>
+<section id="jvMarket" class="panel" hidden>
+ <div class="jvMarketBanner">
+  <div><h2>JeevanVerse Home Store</h2><p>Discover realistic furniture, design your space and unlock your favorite styles.</p></div>
+  <div class="jvWalletBox"><span>YOUR JEEVANCOINS</span><strong id="jvCoinBalance">—</strong><small>Virtual test coins · no cash value</small></div>
+ </div>
+ <div class="jvMarketControls">
+  <div class="jvMarketTabs" aria-label="Marketplace tabs">
+   <button type="button" data-market-tab="store" aria-pressed="true">Shop</button>
+   <button type="button" data-market-tab="inventory" aria-pressed="false">My inventory</button>
+   <button type="button" data-market-tab="wallet" aria-pressed="false">Wallet history</button>
+  </div>
+  <button id="jvMarketRefresh" class="secondary" type="button">Refresh</button>
+ </div>
+ <p id="jvMarketStatus" role="status" aria-live="polite"></p>
+ <div id="jvBuyConfirm" class="jvMarketConfirm" hidden>
+  <div><h3 id="jvConfirmName"></h3><p id="jvConfirmText"></p></div>
+  <div class="controls" style="margin:0"><button type="button" id="jvConfirmPurchase">Confirm unlock</button><button type="button" class="secondary" id="jvCancelPurchase">Cancel</button></div>
+ </div>
+ <div id="jvMarketProducts">
+  <div class="jvMarketFilters">
+   <input id="jvMarketSearch" type="search" maxlength="60" placeholder="Search furniture and decor" aria-label="Search marketplace">
+   <select id="jvMarketCategory" aria-label="Filter by category"><option value="all">All categories</option><option>Living room</option><option>Bedroom</option><option>Dining room</option><option>Decor</option></select>
+   <select id="jvMarketPrice" aria-label="Filter by price"><option value="all">All products</option><option value="free">Free starter</option><option value="premium">Premium</option><option value="owned">Owned</option></select>
+  </div>
+  <div id="jvProductGrid" class="jvProductGrid"></div>
+ </div>
+ <div id="jvMarketLedger" hidden>
+  <h3>Recent coin activity</h3><p class="jvSub">Your introductory balance is granted once per account. No deposits, withdrawals or real-money transactions.</p>
+  <div id="jvLedgerList" class="jvLedger"></div>
+ </div>
+ <p class="jvSub" style="margin-top:20px">Each premium purchase permanently unlocks that furniture style, for use in your own space and shared rooms. Place multiple copies within the existing room limits; removing furniture does not remove ownership.</p>
+</section>
+
+<script>
+(() => {
+ const el=id=>document.getElementById(id), status=s=>el("jvMarketStatus").textContent=s;
+ let tab="store",requested=null,requestSerial=0,buying=false,purchaseSerial=0,refreshing=false,owner=null;
+ const format=n=>Number(n).toLocaleString("en-IN");
+ function priceOf(sku){return JV_MARKET.products.get(sku)?.price??JV_CATALOG[sku]?.price??0;}
+ function isActive(sku){return JV_MARKET.products.get(sku)?.active!==false;}
+ function text(tag,value,cls){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value;return e;}
+ function action(label,fn,disabled=false,className=""){const e=document.createElement("button");e.type="button";e.textContent=label;e.disabled=disabled;e.className=className;e.onclick=fn;return e;}
+ function closeConfirm(){requested=null;el("jvBuyConfirm").hidden=true;}
+ function reset(){
+  owner=user?.id||null;requestSerial++;purchaseSerial++;refreshing=false;buying=false;closeConfirm();
+  JV_MARKET.owner=owner;JV_MARKET.ready=false;JV_MARKET.balance=null;JV_MARKET.owned=new Set();JV_MARKET.products=new Map();JV_MARKET.history=[];
+  el("jvMarketSearch").value="";el("jvMarketCategory").value="all";el("jvMarketPrice").value="all";
+  tab="store";render();document.dispatchEvent(new Event("jvOwnershipChanged"));status("");
+ }
+ function accept(data,id){
+  if(user?.id!==id||owner!==id||!data||!Number.isInteger(data.balance)||data.balance<0||!Array.isArray(data.owned)||!Array.isArray(data.catalog))throw new Error("Could not read your marketplace account.");
+  JV_MARKET.owner=id;JV_MARKET.ready=true;JV_MARKET.balance=data.balance;
+  JV_MARKET.owned=new Set(data.owned.filter(k=>Object.hasOwn(JV_CATALOG,k)));
+  JV_MARKET.products=new Map(data.catalog.filter(r=>r&&Object.hasOwn(JV_CATALOG,r.sku)&&Number.isInteger(r.price)&&r.price>=0).map(r=>[r.sku,r]));
+  JV_MARKET.history=Array.isArray(data.history)?data.history:[];
+  document.dispatchEvent(new Event("jvOwnershipChanged"));render();
+ }
+ async function refresh(quiet=false){
+  const id=user?.id;
+  if(!id||buying||refreshing)return;
+  if(owner!==id)reset();
+  const serial=++requestSerial;refreshing=true;
+  if(!quiet&&!JV_MARKET.ready)status("Loading shop and wallet…");
+  try{
+   const {data,error}=await db.rpc("jv_market_state");
+   if(user?.id!==id||serial!==requestSerial)return;
+   if(error)throw error;
+   accept(data,id);if(!quiet)status("Your shop and wallet are up to date.");
+  }catch(e){if(user?.id===id&&serial===requestSerial&&!quiet)status("Marketplace unavailable: "+(e.message||e)+". Run the supplied SQL and refresh.");}
+  finally{if(serial===requestSerial){refreshing=false;render();}}
+ }
+ function showTab(next){tab=next;closeConfirm();el("jvMarketSearch").value="";el("jvMarketCategory").value="all";el("jvMarketPrice").value="all";render();}
+ function nameFor(sku){return JV_MARKET.products.get(sku)?.name||JV_CATALOG[sku]?.name||sku;}
+ function place(sku,where){
+  if(!marketCanPlace(sku))return status("Unlock this style first.");
+  if(where==="space"){
+   setView("space");
+   if(!personalEditor.openFor(sku))return status("My Space is not ready. Try again after it loads.");
+   el("room").scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+   setView("world");document.dispatchEvent(new CustomEvent("jvPlaceShared",{detail:{sku}}));
+  }
+ }
+ function offer(sku){
+  if(!JV_MARKET.ready||buying||!isActive(sku)||marketCanPlace(sku))return;
+  requested=sku;el("jvConfirmName").textContent="Unlock "+nameFor(sku);
+  el("jvConfirmText").textContent=format(priceOf(sku))+" JeevanCoins · permanent style unlock";
+  el("jvBuyConfirm").hidden=false;
+  el("jvBuyConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+ }
+ async function buy(){
+  const id=user?.id,sku=requested;
+  if(!id||!sku||buying||!JV_MARKET.ready||!isActive(sku))return;
+  buying=true;const g=++purchaseSerial;requestSerial++;refreshing=false;
+  el("jvConfirmPurchase").disabled=true;status("Unlocking item…");render();
+  try{
+   const {data,error}=await db.rpc("jv_buy_product",{p_sku:sku});
+   if(user?.id!==id||g!==purchaseSerial)return;
+   if(error)throw error;
+   accept(data,id);closeConfirm();
+   status(nameFor(sku)+" is now in My inventory. You can place it in either room.");
+  }catch(e){if(user?.id===id&&g===purchaseSerial){status(e.message||"Purchase could not be completed.");}}
+  finally{if(g===purchaseSerial){buying=false;el("jvConfirmPurchase").disabled=false;render();}}
+ }
+ function productCard(sku,v){
+  const card=document.createElement("article");card.className="jvProductCard";
+  const photo=document.createElement("div");photo.className="jvProductPhoto";
+  const sprite=document.createElement("div");sprite.className="jvSprite";paintSprite(sprite,sku);sprite.setAttribute("role","img");sprite.setAttribute("aria-label",nameFor(sku));photo.append(sprite);
+  const cost=priceOf(sku),owned=marketCanPlace(sku);
+  photo.append(text("span",cost===0?"Starter":owned?"Unlocked":"Premium","jvProductTag"));
+  const info=document.createElement("div");info.className="jvProductInfo";
+  info.append(text("h3",nameFor(sku)),text("p",v.description),text("div",cost===0?"Free":owned?"Owned":format(cost)+" JC","jvProductPrice"));
+  const buttons=document.createElement("div");buttons.className="jvProductActions";
+  if(owned){
+   buttons.append(action("Place in My Space",()=>place(sku,"space"),!roomLoaded),action("Shared room",()=>place(sku,"world"),false,"secondary"));
+  }else{
+   const afford=JV_MARKET.ready&&JV_MARKET.balance>=cost;
+   buttons.append(action(!isActive(sku)?"Unavailable":buying?"Please wait":!JV_MARKET.ready?"Loading wallet":afford?"Unlock":"Not enough JC",()=>offer(sku),buying||!afford||!isActive(sku),"jvBuy"));
+  }
+  info.append(buttons);card.append(photo,info);return card;
+ }
+ function render(){
+  el("jvCoinBalance").textContent=JV_MARKET.ready?format(JV_MARKET.balance)+" JC":"— JC";
+  el("jvMarket").querySelectorAll("[data-market-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.marketTab===tab)));
+  el("jvMarketProducts").hidden=tab==="wallet";el("jvMarketLedger").hidden=tab!=="wallet";
+  el("jvMarketPrice").hidden=tab==="inventory";
+  if(tab==="wallet"){
+   const list=el("jvLedgerList");
+   if(!JV_MARKET.history.length)list.replaceChildren(text("p",JV_MARKET.ready?"No wallet activity.":"Loading wallet…","jvEmptyMarket"));
+   else list.replaceChildren(...JV_MARKET.history.map(h=>{
+    const row=document.createElement("div");row.className="jvLedgerRow";
+    const d=document.createElement("div");d.append(text("div",h.reason==="welcome"?"Welcome bonus":nameFor(h.sku||"Furniture")));
+    d.append(text("small",new Date(h.created_at).toLocaleString("en-IN")));
+    row.append(d,text("strong",(h.delta>0?"+":"")+format(h.delta)+" JC",h.delta>0?"plus":""));return row;
+   }));
+   return;
+  }
+  const q=el("jvMarketSearch").value.trim().toLowerCase(),category=el("jvMarketCategory").value,filter=tab==="inventory"?"owned":el("jvMarketPrice").value;
+  const entries=Object.entries(JV_CATALOG).filter(([sku,v])=>{
+   const cost=priceOf(sku),owned=marketCanPlace(sku);
+   if(!isActive(sku)&&!owned)return false;
+   if(q&&!((nameFor(sku)+" "+v.description).toLowerCase().includes(q)))return false;
+   if(category!=="all"&&v.category!==category)return false;
+   if(filter==="free"&&cost!==0||filter==="premium"&&cost===0||filter==="owned"&&!owned)return false;
+   return true;
+  });
+  // Premium first in the storefront; inventory starts with unlocked items.
+  if(tab==="store")entries.sort((a,b)=>(priceOf(b[0])>0)-(priceOf(a[0])>0));
+  const grid=el("jvProductGrid");grid.replaceChildren(...entries.map(([sku,v])=>productCard(sku,v)));
+  if(!entries.length)grid.append(text("p","No matching furniture styles.","jvEmptyMarket"));
+ }
+ el("jvMarket").querySelectorAll("[data-market-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.marketTab));
+ el("jvMarketSearch").oninput=render;el("jvMarketCategory").onchange=render;el("jvMarketPrice").onchange=render;el("jvMarketRefresh").onclick=()=>refresh();
+ el("jvConfirmPurchase").onclick=buy;el("jvCancelPurchase").onclick=closeConfirm;
+ document.addEventListener("jvAccountChanged",()=>{reset();if(user)refresh();});
+ document.addEventListener("jvViewChanged",()=>{if(document.body.dataset.jvView==="shop"){render();refresh(true);}});
+ document.addEventListener("jvProfileChanged",()=>{if(document.body.dataset.jvView==="shop")render();});
+ setInterval(()=>{if(user)refresh(true);},12000);
 })();
 
 </script>
